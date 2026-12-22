@@ -3,12 +3,18 @@ from flask import Flask, render_template, request, session, redirect, url_for
 import mysql.connector
 import os
 import secrets
+import tempfile
 from decimal import Decimal, InvalidOperation
 from datetime import date
 from werkzeug.security import check_password_hash
 
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, "templates")
+)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 
 
@@ -32,13 +38,39 @@ def prevent_admin_cache(response):
 # =====================================================
 
 def get_db_connection():
-    return mysql.connector.connect(
-        host=os.environ.get("DB_HOST", "localhost"),
-        port=int(os.environ.get("DB_PORT") or 3306),
-        user=os.environ.get("DB_USER", "root"),
-        password=os.environ.get("DB_PASSWORD", "root"),
-        database=os.environ.get("DB_NAME", "DonationTransparencyDB")
+    config = {
+        "host": os.environ.get("DB_HOST", "localhost"),
+        "port": int(os.environ.get("DB_PORT") or 3306),
+        "user": os.environ.get("DB_USER", "root"),
+        "password": os.environ.get("DB_PASSWORD", "root"),
+        "database": os.environ.get("DB_NAME", "DonationTransparencyDB"),
+    }
+
+    ssl_ca = os.environ.get("DB_SSL_CA", "").strip()
+    ssl_ca_pem = os.environ.get("DB_SSL_CA_PEM", "").strip()
+    ssl_enabled = os.environ.get("DB_SSL", "").strip().lower() in (
+        "1", "true", "yes", "required"
     )
+
+    if ssl_ca_pem and not ssl_ca:
+        ca_path = os.path.join(
+            tempfile.gettempdir(), "trustledger_mysql_ca.pem"
+        )
+        if not os.path.exists(ca_path):
+            with open(ca_path, "w", encoding="utf-8") as ca_file:
+                ca_file.write(ssl_ca_pem.replace("\\n", "\n"))
+        ssl_ca = ca_path
+
+    if ssl_ca or ssl_enabled:
+        config["use_pure"] = True
+        config["ssl_verify_cert"] = True
+        config["ssl_verify_identity"] = True
+        if ssl_ca:
+            config["ssl_ca"] = ssl_ca
+        elif os.path.exists("/etc/ssl/certs/ca-certificates.crt"):
+            config["ssl_ca"] = "/etc/ssl/certs/ca-certificates.crt"
+
+    return mysql.connector.connect(**config)
 
 
 # =====================================================

@@ -35,6 +35,9 @@ TrustLedger is a **Flask + MySQL** donation transparency web application. It tra
 | `DB_USER` | `root` | MySQL username |
 | `DB_PASSWORD` | `root` | MySQL password |
 | `DB_NAME` | `DonationTransparencyDB` | MySQL database name |
+| `DB_SSL` | *(empty)* | Set to `1` to require TLS/SSL (needed for cloud MySQL like TiDB Cloud / Aiven) |
+| `DB_SSL_CA` | *(empty)* | Optional path to a MySQL CA certificate file (defaults to `/etc/ssl/certs/ca-certificates.crt` on Linux when `DB_SSL=1`) |
+| `DB_SSL_CA_PEM` | *(empty)* | Optional raw CA certificate PEM text (useful on Vercel when you cannot upload a `.pem` file) |
 | `FLASK_SECRET_KEY` | Random key per restart | Secret key for Flask sessions (set a strong fixed value in production) |
 | `FLASK_DEBUG` | `0` | Set to `1` only for local development debugging |
 | `PORT` | `5000` | Port used when running `python app.py` directly |
@@ -43,7 +46,48 @@ TrustLedger is a **Flask + MySQL** donation transparency web application. It tra
 
 ---
 
-## Option A: Deploy on PythonAnywhere (Free Flask + MySQL)
+## Option A: Deploy on Vercel + External MySQL (Zero-Config Flask)
+
+Vercel automatically detects Flask applications from `app.py` and `requirements.txt`. Because **Vercel does not provide a built-in MySQL database**, pair it with a free MySQL-compatible cloud database such as **TiDB Cloud Serverless** or **Aiven for MySQL**.
+
+### 1. Create a free cloud MySQL database
+
+For example, with **TiDB Cloud Serverless** (or Aiven for MySQL):
+
+1. Create a free cluster and a database named `DonationTransparencyDB`.
+2. Copy the connection details: **Host**, **Port** (e.g., `4000` for TiDB Cloud or your Aiven port), **User**, **Password**, and **Database**.
+3. Import [sql/pythonanywhere_schema.sql](sql/pythonanywhere_schema.sql) into that database (it omits `CREATE DATABASE`, `USE`, triggers, and stored procedures so it runs cleanly on managed cloud MySQL tiers).
+4. Run `setup_admin_password.py` with those `DB_*` variables (plus `DB_SSL=1`) to replace the placeholder password for `admin@example.com`:
+
+```bash
+DB_HOST="<your-host>" \
+DB_PORT="<your-port>" \
+DB_USER="<your-user>" \
+DB_PASSWORD="<your-password>" \
+DB_NAME="DonationTransparencyDB" \
+DB_SSL="1" \
+python setup_admin_password.py
+```
+
+### 2. Import the repository into Vercel
+
+1. Go to <https://vercel.com/new> and import `BhargavSriram5/trustledger`.
+2. Leave the framework preset as **Flask** (Vercel auto-detects `app.py` and `requirements.txt`).
+3. Add these **Environment Variables** before clicking **Deploy**:
+   - `DB_HOST`
+   - `DB_PORT`
+   - `DB_USER`
+   - `DB_PASSWORD`
+   - `DB_NAME`
+   - `DB_SSL` = `1`
+   - `DB_SSL_CA_PEM` *(only if your host uses a custom CA cert, such as Aiven)*
+   - `FLASK_SECRET_KEY` *(generate with `python -c "import secrets; print(secrets.token_hex(32))"`)*.
+4. Click **Deploy**.
+5. Once live, open `/test-db`, `/`, `/transparency`, `/resource-transparency`, and `/admin/login`.
+
+---
+
+## Option B: Deploy on PythonAnywhere (Free Flask + Built-in MySQL)
 
 PythonAnywhere hosts both the Flask web app and a built-in MySQL database on the same free account.
 
@@ -156,7 +200,7 @@ Then click **Reload** on the **Web** tab.
 
 ---
 
-## Option B: Run Locally
+## Option C: Run Locally
 
 ### Requirements
 
