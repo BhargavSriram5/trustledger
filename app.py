@@ -33,10 +33,11 @@ def prevent_admin_cache(response):
 
 def get_db_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="root",
-        database="DonationTransparencyDB"
+        host=os.environ.get("DB_HOST", "localhost"),
+        port=int(os.environ.get("DB_PORT") or 3306),
+        user=os.environ.get("DB_USER", "root"),
+        password=os.environ.get("DB_PASSWORD", "root"),
+        database=os.environ.get("DB_NAME", "DonationTransparencyDB")
     )
 
 
@@ -1716,7 +1717,7 @@ def admin_dashboard():
         pending_donations = cursor.fetchone()["total"]
 
         # 3. Financial statistics
-        # Uses actual columns from campaigntransparency
+        # Uses actual columns from CampaignTransparency
         cursor.execute("""
             SELECT
                 COALESCE(SUM(total_verified_money), 0)
@@ -1729,7 +1730,7 @@ def admin_dashboard():
                   - COALESCE(SUM(approved_expenses), 0)
                     AS remaining_funds
 
-            FROM campaigntransparency
+            FROM CampaignTransparency
         """)
 
         financial = cursor.fetchone()
@@ -3503,4 +3504,7 @@ def admin_export_reports():
 # =====================================================
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        debug=os.environ.get("FLASK_DEBUG") == "1",
+        port=int(os.environ.get("PORT") or 5000)
+    )
