@@ -1,0 +1,1118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TrustLedger | Beneficiary Management</title>
+
+    <style>
+        :root {
+            --dark: #0b2e23;
+            --green: #166534;
+            --green-light: #e9f5ed;
+            --gold: #f4ce75;
+            --background: #f5f7fb;
+            --white: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --red: #b42318;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            background: var(--dark);
+            color: white;
+            padding: 21px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.12);
+            color: var(--gold);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 23px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #bed9c9;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .home-link {
+            color: white;
+            padding: 10px 16px;
+            border: 1px solid #ffffff40;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .home-link:hover {
+            background: #ffffff19;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            border: none;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 11px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #ffe09a;
+        }
+
+        /* NAVIGATION */
+
+        .admin-navigation {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 12px 6%;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-link {
+            padding: 11px 18px;
+            color: #475569;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #eef5f0;
+            color: var(--green);
+        }
+
+        .nav-link.active {
+            background: var(--dark);
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 42px 6% 75px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(28px, 3vw, 38px);
+            letter-spacing: -1px;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .page-description {
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 650px;
+        }
+
+        .header-status {
+            background: #e8f4ec;
+            color: var(--green);
+            border: 1px solid #cce8d4;
+            border-radius: 30px;
+            padding: 9px 15px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* SUMMARY CARDS */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 34px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            box-shadow: 0 5px 20px #0f172a08;
+        }
+
+        .summary-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .icon-gold {
+            background: #fff4d6;
+            color: #986800;
+        }
+
+        .icon-green {
+            background: #e8f4ec;
+            color: var(--green);
+        }
+
+        .icon-blue {
+            background: #eaf1ff;
+            color: #2856a5;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .summary-number {
+            font-size: 29px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        .summary-description {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px #0f172a09;
+            margin-bottom: 30px;
+        }
+
+        .card-heading {
+            padding: 25px 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-heading h2 {
+            color: var(--dark);
+            font-size: 21px;
+            margin-bottom: 4px;
+        }
+
+        .card-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* FORM */
+
+        .form-body {
+            padding: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px 24px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: var(--red);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            border: 1px solid #d5dee8;
+            border-radius: 9px;
+            background: white;
+            outline: none;
+            transition: border-color 0.2s,
+                        box-shadow 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px #1665341c;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 22px;
+            margin-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .submit-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s,
+                        transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark);
+            transform: translateY(-1px);
+        }
+
+        /* TABLE */
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 25px 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-heading h2 {
+            color: var(--dark);
+            font-size: 21px;
+            margin-bottom: 4px;
+        }
+
+        .table-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .table-count {
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 7px 14px;
+            border-radius: 25px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 790px;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            background: #f8fafc;
+            color: #475569;
+            padding: 17px 18px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 19px 18px;
+            font-size: 13px;
+            border-bottom: 1px solid #edf1f5;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f9fcfa;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .reference {
+            display: inline-block;
+            background: #eaf6ef;
+            color: var(--green);
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-weight: 800;
+        }
+
+        .beneficiary-name {
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .assistance {
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .date-text {
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .action-btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+        }
+
+        .approve-btn {
+            background: var(--green);
+            color: white;
+        }
+
+        .approve-btn:hover {
+            background: #14532d;
+        }
+
+        .reject-btn {
+            background: #fff0ef;
+            border: 1px solid #ffd6d3;
+            color: var(--red);
+        }
+
+        .reject-btn:hover {
+            background: #ffe0dd;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 25px;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 50%;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--dark);
+            color: #c8ddcf;
+            padding: 24px 6%;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .topbar {
+                padding: 18px 5%;
+            }
+
+            .admin-navigation {
+                padding: 12px 5%;
+                gap: 7px;
+            }
+
+            .nav-link {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .main-container {
+                padding: 30px 5% 55px;
+            }
+
+            .form-body {
+                padding: 21px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-heading,
+            .table-heading {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">T</div>
+
+            <div>
+                <h2>TrustLedger</h2>
+                <p>Administration Portal</p>
+            </div>
+
+        </div>
+
+        <div class="top-actions">
+
+            <a href="{{ url_for('home') }}"
+               class="home-link">
+                ← View Website
+            </a>
+
+            <form
+                action="{{ url_for('admin_logout') }}"
+                method="POST"
+                class="logout-form">
+
+                <button
+                    type="submit"
+                    class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <!-- ADMIN NAVIGATION -->
+
+    <nav class="admin-navigation">
+
+<a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('admin_donations') }}"
+           class="nav-link">
+            Donations
+        </a>
+
+        <a href="{{ url_for('admin_expenses') }}"
+           class="nav-link">
+            Expenses
+        </a>
+
+        <a href="{{ url_for('admin_beneficiaries') }}"
+           class="nav-link active">
+            Beneficiaries
+        </a>
+
+        <a href="{{ url_for('admin_allocations') }}"
+           class="nav-link">
+            Allocations
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-container">
+
+        <div class="page-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    Beneficiary Management
+                </p>
+
+                <h1>
+                    Beneficiary Management
+                </h1>
+
+                <p class="page-description">
+                    Register beneficiaries and
+                    review requests for assistance.
+                </p>
+
+            </div>
+
+            <span class="header-status">
+                ● Registration Review
+            </span>
+
+        </div>
+
+
+        <!-- SUMMARY CARDS -->
+
+        {% set pending_count = beneficiaries|length %}
+
+        {% set food_requests = beneficiaries
+            | selectattr('assistance_type', 'defined')
+            | selectattr('assistance_type', 'equalto', 'Food Supplies')
+            | list | length %}
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+
+                <div class="summary-icon icon-gold">
+                    ◷
+                </div>
+
+                <div>
+                    <p class="summary-label">
+                        Pending Registrations
+                    </p>
+
+                    <div class="summary-number">
+                        {{ pending_count }}
+                    </div>
+
+                    <p class="summary-description">
+                        Awaiting admin review
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon icon-green">
+                    ✓
+                </div>
+
+                <div>
+                    <p class="summary-label">
+                        Review Status
+                    </p>
+
+                    <div class="summary-number">
+                        {{ "Up to Date" if pending_count == 0 else "In Progress" }}
+                    </div>
+
+                    <p class="summary-description">
+                        Beneficiary review queue
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon icon-blue">
+                    ◈
+                </div>
+
+                <div>
+                    <p class="summary-label">
+                        Food Supply Requests
+                    </p>
+
+                    <div class="summary-number">
+                        {{ food_requests }}
+                    </div>
+
+                    <p class="summary-description">
+                        Pending food assistance
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BENEFICIARY REGISTRATION FORM -->
+
+        <section class="card">
+
+            <div class="card-heading">
+
+                <h2>Register New Beneficiary</h2>
+
+                <p>
+                    Enter the details of the person
+                    requesting assistance.
+                </p>
+
+            </div>
+
+            <div class="form-body">
+
+                <form
+                    action="{{ url_for('add_beneficiary') }}"
+                    method="POST">
+
+                    <div class="form-grid">
+
+                        <!-- FULL NAME -->
+
+                        <div class="field">
+
+                            <label for="full_name">
+                                Full Name
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="full_name"
+                                name="full_name"
+                                maxlength="100"
+                                placeholder="Enter full name"
+                                required>
+
+                        </div>
+
+
+                        <!-- CONTACT NUMBER -->
+
+                        <div class="field">
+
+                            <label for="contact_number">
+                                Contact Number (Optional)
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="contact_number"
+                                name="contact_number"
+                                maxlength="15"
+                                placeholder="Enter contact number"
+                                autocomplete="tel">
+
+                        </div>
+
+
+                        <!-- ADDRESS -->
+
+                        <div class="field full">
+
+                            <label for="address">
+                                Address (Optional)
+                            </label>
+
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="3"
+                                maxlength="255"
+                                placeholder="Enter address"></textarea>
+
+                        </div>
+
+
+                        <!-- ASSISTANCE TYPE -->
+
+                        <div class="field">
+
+                            <label for="assistance_type">
+                                Assistance Required
+                            </label>
+
+                            <input
+                                type="text"
+                                id="assistance_type"
+                                name="assistance_type"
+                                maxlength="100"
+                                placeholder="Example: Food Supplies">
+
+                        </div>
+
+
+                        <!-- DATE -->
+
+                        <div class="field">
+
+                            <label for="registered_date">
+                                Registration Date
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="date"
+                                id="registered_date"
+                                name="registered_date"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-footer">
+
+                        <button
+                            type="submit"
+                            class="submit-btn">
+                            + Register Beneficiary
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- PENDING BENEFICIARIES -->
+
+        <section class="card">
+
+            <div class="table-heading">
+
+                <div>
+                    <h2>Pending Beneficiary Registrations</h2>
+
+                    <p>
+                        Review and manage incoming registrations
+                    </p>
+                </div>
+
+                <span class="table-count">
+                    {{ pending_count }} Pending
+                </span>
+
+            </div>
+
+
+            {% if beneficiaries %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Name</th>
+                            <th>Assistance</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for beneficiary in beneficiaries %}
+
+                        <tr>
+
+                            <td>
+                                <span class="reference">
+                                    #{{ beneficiary.beneficiary_id }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="beneficiary-name">
+                                    {{ beneficiary.full_name }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="assistance">
+                                    {{ beneficiary.assistance_type or 'Not specified' }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="date-text">
+                                    {{ beneficiary.registered_date }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <!-- APPROVE -->
+
+                                    <form
+                                        action="{{ url_for('review_beneficiary') }}"
+                                        method="POST">
+
+                                        <input
+                                            type="hidden"
+                                            name="beneficiary_id"
+                                            value="{{ beneficiary.beneficiary_id }}">
+
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="APPROVE">
+
+                                        <button
+                                            type="submit"
+                                            class="action-btn approve-btn">
+                                            ✓ Approve
+                                        </button>
+
+                                    </form>
+
+
+                                    <!-- REJECT -->
+
+                                    <form
+                                        action="{{ url_for('review_beneficiary') }}"
+                                        method="POST">
+
+                                        <input
+                                            type="hidden"
+                                            name="beneficiary_id"
+                                            value="{{ beneficiary.beneficiary_id }}">
+
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="REJECT">
+
+                                        <button
+                                            type="submit"
+                                            class="action-btn reject-btn">
+                                            Reject
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    ✓
+                </div>
+
+                <h3>All Caught Up!</h3>
+
+                <p>
+                    There are no beneficiary
+                    registrations awaiting review.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        TrustLedger · Administration Portal
+    </footer>
+
+
+    <!-- BROWSER HISTORY PROTECTION -->
+
+    <script>
+
+        window.addEventListener("pagehide", function () {
+            document.body.style.visibility = "hidden";
+        });
+
+        window.addEventListener("pageshow", function (event) {
+
+            const navigation = performance.getEntriesByType(
+                "navigation"
+            )[0];
+
+            const isHistoryNavigation =
+                navigation &&
+                navigation.type === "back_forward";
+
+            if (event.persisted || isHistoryNavigation) {
+                window.location.reload();
+                return;
+            }
+
+            document.body.style.visibility = "visible";
+
+        });
+
+    </script>
+
+</body>
+</html>

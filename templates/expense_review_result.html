@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Review | TrustLedger</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        nav {
+            background: #12372a;
+            padding: 20px 8%;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            min-height: calc(100vh - 85px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 16px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+        }
+
+        .header {
+            padding: 40px 25px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(120deg, #12372a, #2d6a4f);
+        }
+
+        .header.rejected {
+            background: linear-gradient(120deg, #7f1d1d, #b42318);
+        }
+
+        .header.warning {
+            background: linear-gradient(120deg, #92400e, #d97706);
+        }
+
+        .icon {
+            background: rgba(255,255,255,0.18);
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            line-height: 1.7;
+        }
+
+        .body {
+            padding: 32px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail {
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #12372a;
+            overflow-wrap: anywhere;
+        }
+
+        .message {
+            margin-top: 22px;
+            background: #e8f2ec;
+            border-left: 5px solid #2d6a4f;
+            padding: 18px;
+            border-radius: 9px;
+            line-height: 1.7;
+        }
+
+        .message.warning {
+            background: #fff7ed;
+            border-left-color: #d97706;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #166534;
+            color: white;
+        }
+
+        .secondary {
+            background: #f4ce75;
+            color: #12372a;
+        }
+
+        @media (max-width: 500px) {
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .body {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>TrustLedger Admin</h2>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+
+    <main class="container">
+        <div class="card">
+
+            <div class="header
+                {% if status == 'REJECTED' %}rejected{% endif %}
+                {% if status == 'INSUFFICIENT_FUNDS' %}warning{% endif %}">
+
+                <div class="icon">
+                    {% if status == 'APPROVED' %}
+                        ✓
+                    {% elif status == 'REJECTED' %}
+                        ✕
+                    {% else %}
+                        !
+                    {% endif %}
+                </div>
+
+                <h1>
+                    {% if status == 'APPROVED' %}
+                        Expense Approved Successfully!
+                    {% elif status == 'REJECTED' %}
+                        Expense Rejected Successfully!
+                    {% else %}
+                        Insufficient Verified Funds
+                    {% endif %}
+                </h1>
+
+                <p>
+                    {% if status == 'INSUFFICIENT_FUNDS' %}
+                        This expense cannot be approved because
+                        it exceeds the available verified funds.
+                    {% else %}
+                        The expense review has been completed
+                        and its status has been updated.
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="body">
+
+                <div class="details">
+
+                    <div class="detail">
+                        <div class="label">EXPENSE ID</div>
+                        <div class="value">{{ expense_id }}</div>
+                    </div>
+
+                    <div class="detail">
+                        <div class="label">EXPENSE AMOUNT</div>
+                        <div class="value">
+                            ₹{{ "%.2f"|format(expense_amount) }}
+                        </div>
+                    </div>
+
+                    {% if status == 'INSUFFICIENT_FUNDS' %}
+
+                    <div class="detail">
+                        <div class="label">AVAILABLE VERIFIED FUNDS</div>
+                        <div class="value">
+                            ₹{{ "%.2f"|format(available_funds) }}
+                        </div>
+                    </div>
+
+                    <div class="detail">
+                        <div class="label">EXPENSE STATUS</div>
+                        <div class="value">PENDING</div>
+                    </div>
+
+                    {% else %}
+
+                    <div class="detail">
+                        <div class="label">UPDATED STATUS</div>
+                        <div class="value">{{ status }}</div>
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="message
+                    {% if status == 'INSUFFICIENT_FUNDS' %}warning{% endif %}">
+
+                    {% if status == 'APPROVED' %}
+                        <strong>Expense approved:</strong>
+                        The approved expense will be included
+                        in the campaign's financial transparency totals.
+
+                    {% elif status == 'REJECTED' %}
+                        <strong>Expense rejected:</strong>
+                        The rejected expense will not count
+                        toward approved campaign expenditure.
+
+                    {% else %}
+                        <strong>Approval blocked:</strong>
+                        No status change has been saved.
+                        The expense remains PENDING.
+                    {% endif %}
+                </div>
+
+                <div class="buttons">
+                    <a href="{{ url_for('admin_expenses') }}"
+                       class="btn primary">
+                        Back to Expenses
+                    </a>
+
+                    <a href="{{ url_for('transparency') }}"
+                       class="btn secondary">
+                        View Financial Transparency
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

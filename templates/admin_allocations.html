@@ -1,0 +1,1262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TrustLedger | Resource Allocations</title>
+
+    <style>
+        :root {
+            --dark: #0b2e23;
+            --green: #166534;
+            --green-light: #e9f5ed;
+            --gold: #f4ce75;
+            --background: #f5f7fb;
+            --white: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --red: #b42318;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            background: var(--dark);
+            color: white;
+            padding: 21px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.12);
+            color: var(--gold);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 23px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #bed9c9;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .home-link {
+            color: white;
+            padding: 10px 16px;
+            border: 1px solid #ffffff40;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .home-link:hover {
+            background: #ffffff19;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            border: none;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 11px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #ffe09a;
+        }
+
+        /* ADMIN NAVIGATION */
+
+        .admin-navigation {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 12px 6%;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-link {
+            padding: 11px 18px;
+            color: #475569;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background 0.2s,
+                        color 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #eef5f0;
+            color: var(--green);
+        }
+
+        .nav-link.active {
+            background: var(--dark);
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 42px 6% 75px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(28px, 3vw, 38px);
+            letter-spacing: -1px;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .page-description {
+            color: var(--muted);
+            font-size: 14px;
+            max-width: 650px;
+        }
+
+        .header-status {
+            background: #e8f4ec;
+            color: var(--green);
+            border: 1px solid #cce8d4;
+            border-radius: 30px;
+            padding: 9px 15px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* SUMMARY CARDS */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 34px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            box-shadow: 0 5px 20px #0f172a08;
+        }
+
+        .summary-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .icon-gold {
+            background: #fff4d6;
+            color: #986800;
+        }
+
+        .icon-green {
+            background: #e8f4ec;
+            color: var(--green);
+        }
+
+        .icon-blue {
+            background: #eaf1ff;
+            color: #2856a5;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .summary-number {
+            color: var(--dark);
+            font-size: 29px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .summary-description {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px #0f172a09;
+            margin-bottom: 30px;
+        }
+
+        .card-heading {
+            padding: 25px 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-heading h2 {
+            color: var(--dark);
+            font-size: 21px;
+            margin-bottom: 4px;
+        }
+
+        .card-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* RESOURCE ALLOCATION FORM */
+
+        .form-body {
+            padding: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px 24px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: var(--red);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: white;
+            border: 1px solid #d5dee8;
+            border-radius: 9px;
+            outline: none;
+            transition: border-color 0.2s,
+                        box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px #1665341c;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 22px;
+            margin-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .submit-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s,
+                        transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark);
+            transform: translateY(-1px);
+        }
+
+        /* ALLOCATION TABLE */
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 25px 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-heading h2 {
+            color: var(--dark);
+            font-size: 21px;
+            margin-bottom: 4px;
+        }
+
+        .table-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .table-count {
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 25px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+            padding: 17px 18px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 19px 18px;
+            font-size: 13px;
+            vertical-align: middle;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        tbody tr:hover {
+            background: #f9fcfa;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .reference {
+            display: inline-block;
+            background: #eaf6ef;
+            color: var(--green);
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-weight: 800;
+        }
+
+        .campaign-name {
+            color: #334155;
+            font-weight: 700;
+        }
+
+        .beneficiary-name {
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .resource-name {
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .quantity {
+            color: var(--dark);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .date-text {
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .action-btn {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .distribute-btn {
+            background: var(--green);
+            color: white;
+        }
+
+        .distribute-btn:hover {
+            background: #14532d;
+        }
+
+        .cancel-btn {
+            background: #fff0ef;
+            border: 1px solid #ffd6d3;
+            color: var(--red);
+        }
+
+        .cancel-btn:hover {
+            background: #ffe0dd;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 25px;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 50%;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* INFORMATION NOTE */
+
+        .info-note {
+            padding: 18px 22px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .info-note strong {
+            color: #1e40af;
+        }
+
+        footer {
+            background: var(--dark);
+            color: #c8ddcf;
+            padding: 24px 6%;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .topbar {
+                padding: 18px 5%;
+            }
+
+            .admin-navigation {
+                padding: 12px 5%;
+                gap: 7px;
+            }
+
+            .nav-link {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .main-container {
+                padding: 30px 5% 55px;
+            }
+
+            .form-body {
+                padding: 21px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-heading,
+            .table-heading {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">T</div>
+
+            <div>
+                <h2>TrustLedger</h2>
+                <p>Administration Portal</p>
+            </div>
+
+        </div>
+
+        <div class="top-actions">
+
+            <a href="{{ url_for('home') }}"
+               class="home-link">
+                ← View Website
+            </a>
+
+            <form
+                action="{{ url_for('admin_logout') }}"
+                method="POST"
+                class="logout-form">
+
+                <button
+                    type="submit"
+                    class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <!-- ADMIN NAVIGATION -->
+
+    <nav class="admin-navigation">
+
+<a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('admin_donations') }}"
+           class="nav-link">
+            Donations
+        </a>
+
+        <a href="{{ url_for('admin_expenses') }}"
+           class="nav-link">
+            Expenses
+        </a>
+
+        <a href="{{ url_for('admin_beneficiaries') }}"
+           class="nav-link">
+            Beneficiaries
+        </a>
+
+        <a href="{{ url_for('admin_allocations') }}"
+           class="nav-link active">
+            Allocations
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-container">
+
+        <div class="page-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    Resource Management
+                </p>
+
+                <h1>
+                    Resource Allocations
+                </h1>
+
+                <p class="page-description">
+                    Assign donated resources to approved
+                    beneficiaries and manage distribution.
+                </p>
+
+            </div>
+
+            <span class="header-status">
+                ● Allocation Management
+            </span>
+
+        </div>
+
+
+        <!-- SUMMARY CARDS -->
+
+        {% set planned_count = allocations|length %}
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+
+                <div class="summary-icon icon-gold">
+                    ◷
+                </div>
+
+                <div>
+                    <p class="summary-label">
+                        Planned Allocations
+                    </p>
+
+                    <div class="summary-number">
+                        {{ planned_count }}
+                    </div>
+
+                    <p class="summary-description">
+                        Awaiting distribution
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon icon-green">
+                    ✓
+                </div>
+
+                <div>
+                    <p class="summary-label">
+                        Approved Beneficiaries
+                    </p>
+
+                    <div class="summary-number">
+                        {{ beneficiaries|length }}
+                    </div>
+
+                    <p class="summary-description">
+                        Eligible for resource allocation
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon icon-blue">
+                    ◈
+                </div>
+
+                <div>
+                    <p class="summary-label">
+                        Active Campaigns
+                    </p>
+
+                    <div class="summary-number">
+                        {{ campaigns|length }}
+                    </div>
+
+                    <p class="summary-description">
+                        Available for allocation
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CREATE ALLOCATION FORM -->
+
+        <section class="card">
+
+            <div class="card-heading">
+
+                <h2>Create Resource Allocation</h2>
+
+                <p>
+                    Enter the resource and beneficiary
+                    details to plan a distribution.
+                </p>
+
+            </div>
+
+            <div class="form-body">
+
+                <form
+                    action="{{ url_for('add_allocation') }}"
+                    method="POST">
+
+                    <div class="form-grid">
+
+                        <!-- CAMPAIGN -->
+
+                        <div class="field">
+
+                            <label for="campaign_id">
+                                Campaign
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                id="campaign_id"
+                                name="campaign_id"
+                                required>
+
+                                <option value="">
+                                    Select Campaign
+                                </option>
+
+                                {% for campaign in campaigns %}
+
+                                <option value="{{ campaign.campaign_id }}">
+                                    {{ campaign.campaign_name }}
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- BENEFICIARY -->
+
+                        <div class="field">
+
+                            <label for="beneficiary_id">
+                                Approved Beneficiary
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                id="beneficiary_id"
+                                name="beneficiary_id"
+                                required>
+
+                                <option value="">
+                                    Select Beneficiary
+                                </option>
+
+                                {% for beneficiary in beneficiaries %}
+
+                                <option value="{{ beneficiary.beneficiary_id }}">
+                                    ID {{ beneficiary.beneficiary_id }}
+                                    - {{ beneficiary.full_name }}
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- RESOURCE NAME -->
+
+                        <div class="field full">
+
+                            <label for="resource_name">
+                                Resource Name
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                id="resource_name"
+                                type="text"
+                                name="resource_name"
+                                maxlength="100"
+                                placeholder="Example: Blankets"
+                                required>
+
+                            <p class="hint">
+                                Use the same resource name
+                                as the verified donated item.
+                            </p>
+
+                        </div>
+
+
+                        <!-- QUANTITY -->
+
+                        <div class="field">
+
+                            <label for="quantity">
+                                Quantity
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                id="quantity"
+                                type="number"
+                                name="quantity"
+                                min="1"
+                                max="2147483647"
+                                step="1"
+                                placeholder="Enter quantity"
+                                required>
+
+                        </div>
+
+
+                        <!-- MEASUREMENT UNIT -->
+
+                        <div class="field">
+
+                            <label for="unit">
+                                Measurement Unit
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                id="unit"
+                                name="unit"
+                                required>
+
+                                <option value="">
+                                    Select Unit
+                                </option>
+
+                                <option value="Pieces">
+                                    Pieces
+                                </option>
+
+                                <option value="Kg">
+                                    Kilograms (Kg)
+                                </option>
+
+                                <option value="Litres">
+                                    Litres
+                                </option>
+
+                                <option value="Packets">
+                                    Packets
+                                </option>
+
+                                <option value="Boxes">
+                                    Boxes
+                                </option>
+
+                            </select>
+
+                            <p class="hint">
+                                The unit must match the
+                                corresponding donated resource.
+                            </p>
+
+                        </div>
+
+
+                        <!-- DATE -->
+
+                        <div class="field full">
+
+                            <label for="allocation_date">
+                                Allocation Date
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                id="allocation_date"
+                                type="date"
+                                name="allocation_date"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-footer">
+
+                        <button
+                            type="submit"
+                            class="submit-btn">
+                            + Create Allocation
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLANNED ALLOCATIONS TABLE -->
+
+        <section class="card">
+
+            <div class="table-heading">
+
+                <div>
+                    <h2>Planned Resource Allocations</h2>
+
+                    <p>
+                        Review and manage resources
+                        awaiting distribution
+                    </p>
+                </div>
+
+                <span class="table-count">
+                    {{ planned_count }} Planned
+                </span>
+
+            </div>
+
+
+            {% if allocations %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Reference</th>
+                            <th>Campaign</th>
+                            <th>Beneficiary</th>
+                            <th>Resource</th>
+                            <th>Quantity</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for allocation in allocations %}
+
+                        <tr>
+
+                            <td>
+                                <span class="reference">
+                                    #{{ allocation.allocation_id }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="campaign-name">
+                                    {{ allocation.campaign_name }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="beneficiary-name">
+                                    {{ allocation.full_name }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="resource-name">
+                                    {{ allocation.resource_name }}
+                                </span>
+                            </td>
+
+                            <!-- QUANTITY AND UNIT -->
+
+                            <td>
+                                <span class="quantity">
+                                    {{ allocation.quantity }}
+
+                                    {% if allocation.unit is defined
+                                          and allocation.unit %}
+                                        {{ allocation.unit }}
+                                    {% endif %}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="date-text">
+                                    {{ allocation.allocation_date }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <!-- DISTRIBUTE -->
+
+                                    <form
+                                        action="{{ url_for('review_allocation') }}"
+                                        method="POST">
+
+                                        <input
+                                            type="hidden"
+                                            name="allocation_id"
+                                            value="{{ allocation.allocation_id }}">
+
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="DISTRIBUTE">
+
+                                        <button
+                                            type="submit"
+                                            class="action-btn distribute-btn">
+                                            ✓ Distribute
+                                        </button>
+
+                                    </form>
+
+
+                                    <!-- CANCEL -->
+
+                                    <form
+                                        action="{{ url_for('review_allocation') }}"
+                                        method="POST">
+
+                                        <input
+                                            type="hidden"
+                                            name="allocation_id"
+                                            value="{{ allocation.allocation_id }}">
+
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="CANCEL">
+
+                                        <button
+                                            type="submit"
+                                            class="action-btn cancel-btn">
+                                            Cancel
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    ✓
+                </div>
+
+                <h3>All Caught Up!</h3>
+
+                <p>
+                    There are no planned resource
+                    allocations awaiting distribution.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- INFORMATION NOTE -->
+
+        <div class="info-note">
+
+            <strong>Resource Accountability:</strong>
+            Create an allocation first, then mark it as
+            distributed after confirming delivery.
+            Distribution approval checks available
+            verified inventory before updating the record.
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        TrustLedger · Administration Portal
+    </footer>
+
+
+    <!-- BROWSER HISTORY PROTECTION -->
+
+    <script>
+
+        window.addEventListener("pagehide", function () {
+            document.body.style.visibility = "hidden";
+        });
+
+        window.addEventListener("pageshow", function (event) {
+
+            const navigation = performance.getEntriesByType(
+                "navigation"
+            )[0];
+
+            const isHistoryNavigation =
+                navigation &&
+                navigation.type === "back_forward";
+
+            if (event.persisted || isHistoryNavigation) {
+                window.location.reload();
+                return;
+            }
+
+            document.body.style.visibility = "visible";
+
+        });
+
+    </script>
+
+</body>
+</html>

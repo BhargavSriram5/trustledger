@@ -1,0 +1,963 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports & Analytics | TrustLedger</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6fa;
+            color: #183d2d;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #0b3023;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: 800;
+            color: #f0c66d;
+        }
+
+        .brand small {
+            display: block;
+            color: #c5dbce;
+            font-size: 12px;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        .header-actions a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* NAVIGATION */
+
+        .tabs {
+            background: white;
+            border-bottom: 1px solid #e1e7ec;
+            padding: 14px 6%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tabs a {
+            text-decoration: none;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #304b40;
+            border-radius: 8px;
+        }
+
+        .tabs a:hover {
+            background: #edf4ef;
+        }
+
+        .tabs a.active {
+            background: #0b3023;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .container {
+            max-width: 1400px;
+            margin: 42px auto;
+            padding: 0 24px;
+        }
+
+        .eyebrow {
+            color: #24734a;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 13px 0 10px;
+        }
+
+        .subtitle {
+            color: #708278;
+            margin-bottom: 28px;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: white;
+            border: 1px solid #e3e8ed;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .panel-heading {
+            padding: 23px 26px;
+            border-bottom: 1px solid #e9eeed;
+        }
+
+        .panel-heading h2 {
+            font-size: 21px;
+            margin-bottom: 5px;
+        }
+
+        .panel-heading p {
+            font-size: 13px;
+            color: #718178;
+        }
+
+        /* CAMPAIGN FILTER */
+
+        .filter-form {
+            padding: 24px 26px;
+            display: flex;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .field {
+            flex: 1;
+            min-width: 230px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .field select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d9e3dd;
+            border-radius: 8px;
+            background: white;
+            font-family: inherit;
+            color: #183d2d;
+        }
+
+        .button {
+            border: none;
+            padding: 13px 22px;
+            background: #0b5335;
+            color: white;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .button:hover {
+            background: #166a47;
+        }
+
+        .secondary-button {
+            background: #edf4ef;
+            color: #18482f;
+        }
+
+        .secondary-button:hover {
+            background: #dceae0;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid #e3e8ed;
+            border-radius: 15px;
+            padding: 23px;
+        }
+
+        .stat .label {
+            font-size: 13px;
+            color: #718178;
+            margin-bottom: 14px;
+        }
+
+        .stat .value {
+            font-size: 27px;
+            font-weight: 800;
+            color: #0b3023;
+            overflow-wrap: anywhere;
+        }
+
+        .stat .note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #88968d;
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin: 35px 0 18px;
+        }
+
+        /* TABLES */
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            font-size: 12px;
+            background: #f0f5f1;
+            color: #415a4d;
+        }
+
+        td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #edf0f0;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background: #fafdfb;
+        }
+
+        .strong {
+            font-weight: 800;
+            color: #103b2b;
+        }
+
+        .muted {
+            color: #7a8980;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            border-radius: 30px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 800;
+            background: #e2f4e9;
+            color: #14673d;
+        }
+
+        /* FUND UTILIZATION PROGRESS BAR */
+
+        .progress-track {
+            height: 10px;
+            background: #e5eee8;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #24734a;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        /* REPORT DOWNLOAD */
+
+        .download-footer {
+            padding: 24px 26px;
+            border-top: 1px solid #e3e8ed;
+            background: #f8fcf9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .download-note {
+            color: #718178;
+            font-size: 13px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #718178;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px;
+            color: #89968c;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 950px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .download-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .download-footer .button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+            TrustLedger
+            <small>Administration Portal</small>
+        </div>
+
+        <div class="header-actions">
+            <a href="{{ url_for('admin_dashboard') }}">
+                ← Admin Dashboard
+            </a>
+        </div>
+
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="tabs">
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_campaigns') }}">
+            Campaigns
+        </a>
+
+        <a href="{{ url_for('admin_donations') }}">
+            Donations
+        </a>
+
+        <a href="{{ url_for('admin_donation_history') }}">
+            Donation History
+        </a>
+
+        <a href="{{ url_for('admin_expenses') }}">
+            Expenses
+        </a>
+
+        <a href="{{ url_for('admin_expense_history') }}">
+            Expense History
+        </a>
+
+        <a href="{{ url_for('admin_audit_logs') }}">
+            Audit Logs
+        </a>
+
+        <a href="{{ url_for('admin_beneficiaries') }}">
+            Beneficiaries
+        </a>
+
+        <a href="{{ url_for('admin_allocations') }}">
+            Allocations
+        </a>
+
+        <a href="{{ url_for('admin_reports') }}" class="active">
+            Reports
+        </a>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <p class="eyebrow">
+            Insights & Accountability
+        </p>
+
+        <h1>Reports & Analytics</h1>
+
+        <p class="subtitle">
+            Monitor campaign finances, verified contributions,
+            approved expenses and resource distribution using
+            actual database records.
+        </p>
+
+        <!-- ==============================
+             CAMPAIGN FILTER
+        ============================== -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <h2>Campaign Report Selection</h2>
+
+                <p>
+                    Choose a campaign or view the combined report.
+                </p>
+
+            </div>
+
+            <form
+                class="filter-form"
+                method="GET"
+                action="{{ url_for('admin_reports') }}"
+            >
+
+                <div class="field">
+
+                    <label for="campaign_id">
+                        Select Campaign
+                    </label>
+
+                    <select
+                        id="campaign_id"
+                        name="campaign_id"
+                    >
+
+                        <option value="">
+                            All Campaigns
+                        </option>
+
+                        {% for campaign in campaigns %}
+
+                        <option
+                            value="{{ campaign.campaign_id }}"
+
+                            {% if selected_campaign_id | string ==
+                                  campaign.campaign_id | string %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ campaign.campaign_name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="button">
+                    Generate Report
+                </button>
+
+                <a
+                    href="{{ url_for('admin_reports') }}"
+                    class="button secondary-button"
+                >
+                    Reset
+                </a>
+
+            </form>
+
+        </section>
+
+
+        <!-- ==============================
+             FINANCIAL OVERVIEW
+        ============================== -->
+
+        <h2 class="section-title">
+            Financial Overview
+        </h2>
+
+        <section class="stats">
+
+            <!-- VERIFIED MONETARY DONATIONS -->
+
+            <div class="stat">
+
+                <div class="label">
+                    Verified Monetary Donations
+                </div>
+
+                <div class="value">
+                    ₹{{ "{:,.2f}".format(
+                        summary.verified_money | default(0, true) | float
+                    ) }}
+                </div>
+
+                <div class="note">
+                    Only verified monetary contributions
+                </div>
+
+            </div>
+
+
+            <!-- APPROVED EXPENSES -->
+
+            <div class="stat">
+
+                <div class="label">
+                    Approved Expenses
+                </div>
+
+                <div class="value">
+                    ₹{{ "{:,.2f}".format(
+                        summary.approved_expenses | default(0, true) | float
+                    ) }}
+                </div>
+
+                <div class="note">
+                    Approved campaign expenditure
+                </div>
+
+            </div>
+
+
+            <!-- REMAINING FUNDS -->
+
+            <div class="stat">
+
+                <div class="label">
+                    Remaining Funds
+                </div>
+
+                <div class="value">
+                    ₹{{ "{:,.2f}".format(
+                        summary.remaining_funds | default(0, true) | float
+                    ) }}
+                </div>
+
+                <div class="note">
+                    Verified donations minus approved expenses
+                </div>
+
+            </div>
+
+
+            <!-- FUND UTILIZATION -->
+
+            <div class="stat">
+
+                <div class="label">
+                    Fund Utilization
+                </div>
+
+                <div class="value">
+                    {{ "{:.1f}".format(
+                        summary.utilization | default(0, true) | float
+                    ) }}%
+                </div>
+
+                <!-- CORRECTED PROGRESS BAR -->
+
+                <div class="progress-track">
+
+                    <div
+                        class="progress-bar"
+                        role="progressbar"
+                        aria-label="Fund utilization"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        data-utilization="{{ summary.utilization | default(0, true) }}"
+                    ></div>
+
+                </div>
+
+                <div class="note">
+                    Approved expenses as a percentage
+                    of verified monetary donations
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             DONATION STATISTICS
+        ============================== -->
+
+        <h2 class="section-title">
+            Donation Statistics
+        </h2>
+
+        <section class="stats">
+
+            <div class="stat">
+
+                <div class="label">
+                    Total Donations
+                </div>
+
+                <div class="value">
+                    {{ summary.total_donations | default(0) }}
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="label">
+                    Verified Monetary Donations
+                </div>
+
+                <div class="value">
+                    {{ summary.verified_money_count | default(0) }}
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="label">
+                    Verified Material Donations
+                </div>
+
+                <div class="value">
+                    {{ summary.verified_material_count | default(0) }}
+                </div>
+
+            </div>
+
+
+            <div class="stat">
+
+                <div class="label">
+                    Distributed Allocations
+                </div>
+
+                <div class="value">
+                    {{ summary.distributed_allocations | default(0) }}
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             CAMPAIGN-WISE FINANCIAL REPORT
+        ============================== -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <h2>
+                    Campaign-wise Financial Report
+                </h2>
+
+                <p>
+                    Compare verified funds, approved expenses,
+                    remaining balance and fund utilization.
+                </p>
+
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Campaign</th>
+                            <th>Status</th>
+                            <th>Verified Donations</th>
+                            <th>Approved Expenses</th>
+                            <th>Remaining Funds</th>
+                            <th>Utilization</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for report in financial_reports %}
+
+                        <tr>
+
+                            <td class="strong">
+                                {{ report.campaign_name }}
+                            </td>
+
+                            <td>
+                                <span class="status">
+                                    {{ report.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                ₹{{ "{:,.2f}".format(
+                                    report.verified_money | float
+                                ) }}
+                            </td>
+
+                            <td>
+                                ₹{{ "{:,.2f}".format(
+                                    report.approved_expenses | float
+                                ) }}
+                            </td>
+
+                            <td class="strong">
+                                ₹{{ "{:,.2f}".format(
+                                    report.remaining_funds | float
+                                ) }}
+                            </td>
+
+                            <td>
+                                {{ "{:.1f}".format(
+                                    report.utilization | float
+                                ) }}%
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No campaign records available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             RESOURCE DISTRIBUTION REPORT
+        ============================== -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <h2>
+                    Resource Distribution Report
+                </h2>
+
+                <p>
+                    Verified material quantities received,
+                    resources distributed and remaining inventory.
+                </p>
+
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Campaign</th>
+                            <th>Resource</th>
+                            <th>Unit</th>
+                            <th>Received</th>
+                            <th>Distributed</th>
+                            <th>Remaining</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for resource in resource_reports %}
+
+                        <tr>
+
+                            <td>
+                                {{ resource.campaign_name }}
+                            </td>
+
+                            <td class="strong">
+                                {{ resource.resource_name }}
+                            </td>
+
+                            <td>
+                                {{ resource.unit }}
+                            </td>
+
+                            <td>
+                                {{ resource.total_received }}
+                            </td>
+
+                            <td>
+                                {{ resource.total_distributed }}
+                            </td>
+
+                            <td class="strong">
+                                {{ resource.remaining_quantity }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No material resource records available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             CSV DOWNLOAD SECTION
+        ============================== -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <h2>
+                    Export Report
+                </h2>
+
+                <p>
+                    Download campaign financial statistics,
+                    donation statistics and resource distribution.
+                </p>
+
+            </div>
+
+            <div class="download-footer">
+
+                <p class="download-note">
+                    Export the selected campaign or
+                    all campaigns as a CSV file.
+                </p>
+
+                <a
+                    class="button"
+                    href="{{ url_for(
+                        'admin_export_reports',
+                        campaign_id=selected_campaign_id
+                    ) }}"
+                >
+                    &#8595; Download Report (CSV)
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        TrustLedger © 2026 | Reports & Analytics
+    </footer>
+
+
+    <!-- ==============================
+         CORRECTED PROGRESS BAR JAVASCRIPT
+    ============================== -->
+
+    <script>
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const progressBar =
+                    document.querySelector(".progress-bar");
+
+                if (progressBar) {
+
+                    const utilization = parseFloat(
+                        progressBar.dataset.utilization
+                    ) || 0;
+
+                    const safePercentage = Math.min(
+                        100,
+                        Math.max(0, utilization)
+                    );
+
+                    progressBar.style.width =
+                        safePercentage + "%";
+
+                    progressBar.setAttribute(
+                        "aria-valuenow",
+                        safePercentage
+                    );
+
+                }
+
+            }
+        );
+    </script>
+
+</body>
+</html>

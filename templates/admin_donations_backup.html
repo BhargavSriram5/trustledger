@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TrustLedger | Admin Donations</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        nav {
+            background: #12372a;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .admin-menu {
+            background: white;
+            padding: 18px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .menu-btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #166534;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .menu-btn:hover {
+            background: #14532d;
+        }
+
+        .logout-form {
+            margin-left: auto;
+        }
+
+        .logout-btn {
+            background: #b91c1c;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #991b1b;
+        }
+
+        main {
+            padding: 40px 5%;
+        }
+
+        h1 {
+            color: #12372a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #e8f2ec;
+            color: #12372a;
+        }
+
+        .pending {
+            color: #946200;
+            background: #fff2cc;
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .donation-details {
+            font-weight: bold;
+        }
+
+        .material-label {
+            color: #166534;
+        }
+
+        .secondary-text {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .action-form {
+            display: inline-block;
+            margin: 3px;
+        }
+
+        .action-btn {
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .verify-btn {
+            background: #2d6a4f;
+        }
+
+        .verify-btn:hover {
+            background: #14532d;
+        }
+
+        .reject-btn {
+            background: #b42318;
+        }
+
+        .reject-btn:hover {
+            background: #991b1b;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        .empty h3 {
+            margin-bottom: 5px;
+        }
+
+        .note {
+            color: #64748b;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .logout-form {
+                margin-left: 0;
+            }
+
+            main {
+                padding: 25px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ADMIN HEADER -->
+
+    <nav>
+        <h2>TrustLedger Admin</h2>
+
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+    </nav>
+
+
+    <!-- ADMIN NAVIGATION -->
+
+    <div class="admin-menu">
+
+        <a href="{{ url_for('admin_donations') }}"
+           class="menu-btn">
+            Manage Donations
+        </a>
+
+        <a href="{{ url_for('admin_expenses') }}"
+           class="menu-btn">
+            Manage Expenses
+        </a>
+
+        <a href="{{ url_for('admin_beneficiaries') }}"
+           class="menu-btn">
+            Manage Beneficiaries
+        </a>
+
+        <a href="{{ url_for('admin_allocations') }}"
+           class="menu-btn">
+            Manage Allocations
+        </a>
+
+        <form
+            action="{{ url_for('admin_logout') }}"
+            method="POST"
+            class="logout-form">
+
+            <button type="submit"
+                    class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- PENDING DONATIONS -->
+
+    <main>
+
+        <h1>Pending Donations</h1>
+
+        <p class="subtitle">
+            Review monetary and material donations
+            awaiting verification.
+        </p>
+
+        <div class="table-container">
+
+            {% if donations %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Donor</th>
+                        <th>Email</th>
+                        <th>Campaign</th>
+                        <th>Donation Details</th>
+                        <th>Type</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for donation in donations %}
+
+                    <tr>
+
+                        <td>
+                            {{ donation.donation_id }}
+                        </td>
+
+                        <td>
+                            {{ donation.donor_name }}
+                        </td>
+
+                        <td>
+                            {{ donation.email }}
+                        </td>
+
+                        <td>
+                            {{ donation.campaign_name }}
+                        </td>
+
+                        <!-- MONEY OR MATERIAL DETAILS -->
+
+                        <td>
+
+                            {% if donation.donation_type == 'MONEY' %}
+
+                                {% if donation.amount is not none %}
+
+                                    <span class="donation-details">
+                                        ₹{{ "%.2f"|format(donation.amount) }}
+                                    </span>
+
+                                {% else %}
+
+                                    Amount unavailable
+
+                                {% endif %}
+
+                            {% elif donation.donation_type == 'MATERIAL' %}
+
+                                {% if donation.item_name is defined
+                                      and donation.item_name
+                                      and donation.quantity is defined
+                                      and donation.quantity is not none %}
+
+                                    <span class="donation-details material-label">
+                                        {{ donation.quantity }}
+                                        {{ donation.unit or 'units' }}
+                                        - {{ donation.item_name }}
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="material-label">
+                                        Material Donation
+                                    </span>
+
+                                    <div class="secondary-text">
+                                        Item details not loaded
+                                    </div>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                Donation details unavailable
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ donation.donation_type }}
+                        </td>
+
+                        <td>
+
+                            {% if donation.payment_method %}
+
+                                {{ donation.payment_method }}
+
+                            {% else %}
+
+                                Not applicable
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            <span class="pending">
+                                {{ donation.status }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <!-- VERIFY DONATION -->
+
+                            <form
+                                action="{{ url_for('review_donation') }}"
+                                method="POST"
+                                class="action-form">
+
+                                <input
+                                    type="hidden"
+                                    name="donation_id"
+                                    value="{{ donation.donation_id }}">
+
+                                <input
+                                    type="hidden"
+                                    name="action"
+                                    value="VERIFY">
+
+                                <button
+                                    type="submit"
+                                    class="action-btn verify-btn">
+                                    Verify
+                                </button>
+
+                            </form>
+
+
+                            <!-- REJECT DONATION -->
+
+                            <form
+                                action="{{ url_for('review_donation') }}"
+                                method="POST"
+                                class="action-form">
+
+                                <input
+                                    type="hidden"
+                                    name="donation_id"
+                                    value="{{ donation.donation_id }}">
+
+                                <input
+                                    type="hidden"
+                                    name="action"
+                                    value="REJECT">
+
+                                <button
+                                    type="submit"
+                                    class="action-btn reject-btn">
+                                    Reject
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h3>No pending donations</h3>
+
+                <p>
+                    There are currently no donations
+                    awaiting review.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <p class="note">
+            Only donations awaiting verification
+            are displayed here. Review the donation
+            details before verifying or rejecting
+            each contribution.
+        </p>
+
+    </main>
+
+
+    <!--
+        BROWSER HISTORY PROTECTION
+
+        Hide the current admin page when navigating away.
+
+        If the browser restores this page from its
+        back-forward cache, reload it so Flask can
+        check the active admin session again.
+    -->
+
+    <script>
+
+        window.addEventListener("pagehide", function () {
+            document.body.style.visibility = "hidden";
+        });
+
+        window.addEventListener("pageshow", function (event) {
+
+            const navigation = performance.getEntriesByType(
+                "navigation"
+            )[0];
+
+            const isHistoryNavigation =
+                navigation &&
+                navigation.type === "back_forward";
+
+            if (event.persisted || isHistoryNavigation) {
+
+                window.location.reload();
+
+                return;
+            }
+
+            document.body.style.visibility = "visible";
+
+        });
+
+    </script>
+
+</body>
+</html>

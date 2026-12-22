@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Submitted | TrustLedger</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        .topbar {
+            background: #12372a;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar h2 {
+            font-size: 28px;
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .wrapper {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 16px;
+        }
+
+        .success-card {
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .success-header {
+            background: linear-gradient(120deg, #12372a, #2d6a4f);
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .success-header h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .success-header p {
+            font-size: 17px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .success-body {
+            padding: 35px 30px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: bold;
+        }
+
+        .detail-value {
+            font-size: 18px;
+            color: #12372a;
+            font-weight: bold;
+            word-break: break-word;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #fff2cc;
+            color: #946200;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .note-box {
+            background: #e8f2ec;
+            border-left: 5px solid #2d6a4f;
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        .action-buttons {
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #2d6a4f;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #24553f;
+        }
+
+        .btn-secondary {
+            background: #f4ce75;
+            color: #12372a;
+        }
+
+        .btn-secondary:hover {
+            background: #e8be58;
+        }
+
+        @media (max-width: 600px) {
+            .success-header h1 {
+                font-size: 28px;
+            }
+
+            .success-body {
+                padding: 25px 18px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <h2>TrustLedger</h2>
+        <a href="/">Home</a>
+    </div>
+
+    <div class="wrapper">
+        <div class="success-card">
+
+            <div class="success-header">
+                <div class="success-icon">✓</div>
+                <h1>Donation Submitted Successfully!</h1>
+                <p>
+                    Thank you for supporting <strong>{{ campaign_name }}</strong>.
+                    Your donation has been recorded and is now waiting for admin verification.
+                </p>
+            </div>
+
+            <div class="success-body">
+
+                <div class="details-grid">
+                    <div class="detail-box">
+                        <div class="detail-label">Donation ID</div>
+                        <div class="detail-value">{{ donation_id }}</div>
+                    </div>
+
+                    <div class="detail-box">
+                        <div class="detail-label">Campaign</div>
+                        <div class="detail-value">{{ campaign_name }}</div>
+                    </div>
+
+                    <div class="detail-box">
+                        <div class="detail-label">Donation Type</div>
+                        <div class="detail-value">{{ donation_type }}</div>
+                    </div>
+
+                    <div class="detail-box">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value">
+                            <span class="status-badge">{{ status }}</span>
+                        </div>
+                    </div>
+
+                    {% if donation_type == "MONEY" %}
+                    <div class="detail-box">
+                        <div class="detail-label">Amount</div>
+                        <div class="detail-value">₹{{ "%.2f"|format(amount) }}</div>
+                    </div>
+
+                    <div class="detail-box">
+                        <div class="detail-label">Payment Method</div>
+                        <div class="detail-value">{{ payment_method }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if donation_type == "MATERIAL" %}
+                    <div class="detail-box">
+                        <div class="detail-label">Item Name</div>
+                        <div class="detail-value">{{ item_name }}</div>
+                    </div>
+
+                    <div class="detail-box">
+                        <div class="detail-label">Quantity</div>
+                        <div class="detail-value">{{ quantity }} {{ unit }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="note-box">
+                    <strong>Note:</strong>
+                    This is an academic project demo. Your donation is currently in
+                    <strong>{{ status }}</strong> state and will appear in public reporting
+                    only after admin verification.
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/" class="btn btn-primary">Back to Home</a>
+                    <a href="/transparency" class="btn btn-secondary">View Transparency</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Campaign Management | TrustLedger</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7f4;
+            color: #20352b;
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: #103b2b;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #e6c16e;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #e6c16e;
+        }
+
+        /* MAIN CONTENT */
+
+        .container {
+            max-width: 1250px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #103b2b;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #718174;
+            line-height: 1.6;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: white;
+            border: 1px solid #e5eae4;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.04);
+            margin-bottom: 30px;
+        }
+
+        .card h2 {
+            font-size: 22px;
+            color: #103b2b;
+            margin-bottom: 12px;
+        }
+
+        .card-subtitle {
+            color: #718174;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 0;
+        }
+
+        /* FORMS */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 650;
+            color: #365142;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid #d8e1d8;
+            background: #fbfcfa;
+            border-radius: 9px;
+            padding: 13px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            color: #20352b;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #29734c;
+            box-shadow: 0 0 0 3px rgba(41, 115, 76, 0.12);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #103b2b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #20583e;
+        }
+
+        .btn-danger {
+            background: #fee6e3;
+            color: #a52b22;
+        }
+
+        .btn-danger:hover {
+            background: #f8d5d0;
+        }
+
+        .btn-success {
+            background: #e0f3e7;
+            color: #17613b;
+        }
+
+        .btn-success:hover {
+            background: #d0ebda;
+        }
+
+        .btn-secondary {
+            background: #eef1ed;
+            color: #355142;
+        }
+
+        /* TABLES */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th {
+            background: #eef4ef;
+            color: #355142;
+            text-align: left;
+            padding: 15px;
+            font-size: 13px;
+        }
+
+        td {
+            border-bottom: 1px solid #edf0eb;
+            padding: 16px 15px;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .campaign-name {
+            font-weight: 750;
+            color: #103b2b;
+        }
+
+        .description {
+            max-width: 230px;
+            color: #65776b;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        /* STATUS BADGES */
+
+        .badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .badge-active {
+            background: #e0f3e7;
+            color: #17613b;
+        }
+
+        .badge-completed {
+            background: #e5edf9;
+            color: #245397;
+        }
+
+        .badge-cancelled {
+            background: #f5e5e5;
+            color: #903e3e;
+        }
+
+        .badge-count {
+            background: #eef4ef;
+            color: #103b2b;
+            border: 1px solid #dce7dc;
+        }
+
+        /* ACTIONS */
+
+        .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .actions form {
+            display: inline;
+        }
+
+        .actions .btn {
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        /* EDIT SECTION */
+
+        .edit-section {
+            background: #f7faf6;
+            border: 1px solid #e1e9df;
+            border-radius: 10px;
+            margin-top: 15px;
+            padding: 18px;
+        }
+
+        .edit-section summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: #103b2b;
+        }
+
+        .edit-section .form-grid {
+            margin-top: 18px;
+        }
+
+        /* HISTORY */
+
+        .history-card {
+            border-top: 4px solid #d5dfd5;
+        }
+
+        .history-notice {
+            padding: 15px 18px;
+            background: #f2f6fa;
+            border: 1px solid #dce6f2;
+            border-radius: 10px;
+            color: #52677b;
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .history-table th {
+            background: #f1f3f5;
+        }
+
+        .history-table td {
+            color: #53645b;
+        }
+
+        .history-status {
+            font-size: 12px;
+            font-weight: 700;
+            color: #718174;
+        }
+
+        /* INFORMATION */
+
+        .notice {
+            background: #fff8e8;
+            border: 1px solid #edd89c;
+            border-radius: 10px;
+            padding: 15px 18px;
+            color: #755a24;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .empty-state {
+            padding: 35px;
+            text-align: center;
+            color: #718174;
+        }
+
+        .empty-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .footer {
+            padding: 35px;
+            text-align: center;
+            color: #88968c;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: 1;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================================
+         NAVIGATION
+    ================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            TrustLedger
+        </div>
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('admin_campaigns') }}"
+               class="active">
+                Campaigns
+            </a>
+
+            <a href="{{ url_for('admin_donations') }}">
+                Donations
+            </a>
+
+            <a href="{{ url_for('admin_expenses') }}">
+                Expenses
+            </a>
+
+            <a href="{{ url_for('admin_beneficiaries') }}">
+                Beneficiaries
+            </a>
+
+            <a href="{{ url_for('admin_allocations') }}">
+                Allocations
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="container">
+
+        <div class="heading">
+
+            <h1>Campaign Management</h1>
+
+            <p>
+                Create and manage active fundraising campaigns,
+                and review completed or cancelled campaigns
+                in the history section.
+            </p>
+
+        </div>
+
+
+        <!-- IMPORTANT INFORMATION -->
+
+        <div class="notice">
+
+            <strong>Campaign Status Information:</strong>
+
+            Only ACTIVE campaigns can accept new donations.
+            COMPLETED and CANCELLED campaigns are moved to
+            Campaign History and remain stored in MySQL
+            for financial transparency and accountability.
+
+        </div>
+
+
+        <!-- ==================================
+             CREATE CAMPAIGN
+        ================================== -->
+
+        <section class="card">
+
+            <h2>Create New Campaign</h2>
+
+            <p class="card-subtitle">
+                Enter the details below to create a new
+                fundraising campaign.
+            </p>
+
+            <form
+                action="{{ url_for('admin_add_campaign') }}"
+                method="POST"
+                class="form-grid"
+            >
+
+                <!-- CAMPAIGN NAME -->
+
+                <div class="form-group">
+
+                    <label for="campaign_name">
+                        Campaign Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="campaign_name"
+                        name="campaign_name"
+                        maxlength="150"
+                        placeholder="Example: Medical Relief Fund"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TARGET AMOUNT -->
+
+                <div class="form-group">
+
+                    <label for="target_amount">
+                        Target Amount (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="target_amount"
+                        name="target_amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Example: 100000"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group full-width">
+
+                    <label for="description">
+                        Campaign Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Describe the purpose of this campaign..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- INITIAL STATUS -->
+
+                <div class="form-group">
+
+                    <label for="status">
+                        Initial Status
+                    </label>
+
+                    <select id="status" name="status">
+
+                        <option value="ACTIVE">
+                            ACTIVE
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <div class="form-group"
+                     style="justify-content: end;">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        + Create Campaign
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ==================================
+             FILTER CAMPAIGN RECORDS
+        ================================== -->
+
+        {% set active_campaigns = campaigns
+            | selectattr('status', 'equalto', 'ACTIVE')
+            | list %}
+
+        {% set historical_campaigns = campaigns
+            | rejectattr('status', 'equalto', 'ACTIVE')
+            | list %}
+
+
+        <!-- ==================================
+             ACTIVE CAMPAIGNS SECTION
+        ================================== -->
+
+        <section class="card">
+
+            <div class="section-heading">
+
+                <h2>
+                    Active Campaigns
+                </h2>
+
+                <span class="badge badge-count">
+                    {{ active_campaigns | length }} Active
+                </span>
+
+            </div>
+
+            <p class="card-subtitle">
+                These campaigns are currently accepting
+                donations and can be managed by administrators.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Campaign</th>
+                            <th>Description</th>
+                            <th>Target Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for campaign in active_campaigns %}
+
+                        <tr>
+
+                            <td>
+                                #{{ campaign.campaign_id }}
+                            </td>
+
+                            <td class="campaign-name">
+                                {{ campaign.campaign_name }}
+                            </td>
+
+                            <td class="description">
+                                {{ campaign.description }}
+                            </td>
+
+                            <td>
+                                ₹{{ "{:,.2f}".format(
+                                    campaign.target_amount | float
+                                ) }}
+                            </td>
+
+                            <td>
+                                <span class="badge badge-active">
+                                    ACTIVE
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <!-- COMPLETE CAMPAIGN -->
+
+                                    <form
+                                        action="{{ url_for('admin_update_campaign_status') }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to complete this campaign?');"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="campaign_id"
+                                            value="{{ campaign.campaign_id }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="status"
+                                            value="COMPLETED"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-success"
+                                        >
+                                            Complete
+                                        </button>
+
+                                    </form>
+
+
+                                    <!-- CANCEL CAMPAIGN -->
+
+                                    <form
+                                        action="{{ url_for('admin_update_campaign_status') }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to cancel this campaign?');"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="campaign_id"
+                                            value="{{ campaign.campaign_id }}"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="status"
+                                            value="CANCELLED"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-danger"
+                                        >
+                                            Cancel
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- EDIT ACTIVE CAMPAIGN -->
+
+                        <tr>
+
+                            <td colspan="6">
+
+                                <details class="edit-section">
+
+                                    <summary>
+                                        Edit Campaign #{{ campaign.campaign_id }}
+                                    </summary>
+
+                                    <form
+                                        action="{{ url_for('admin_edit_campaign') }}"
+                                        method="POST"
+                                        class="form-grid"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="campaign_id"
+                                            value="{{ campaign.campaign_id }}"
+                                        >
+
+                                        <div class="form-group">
+
+                                            <label>
+                                                Campaign Name
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                name="campaign_name"
+                                                maxlength="150"
+                                                value="{{ campaign.campaign_name }}"
+                                                required
+                                            >
+
+                                        </div>
+
+                                        <div class="form-group">
+
+                                            <label>
+                                                Target Amount (₹)
+                                            </label>
+
+                                            <input
+                                                type="number"
+                                                name="target_amount"
+                                                min="0.01"
+                                                step="0.01"
+                                                value="{{ campaign.target_amount }}"
+                                                required
+                                            >
+
+                                        </div>
+
+                                        <div class="form-group full-width">
+
+                                            <label>
+                                                Description
+                                            </label>
+
+                                            <textarea
+                                                name="description"
+                                                required
+                                            >{{ campaign.description }}</textarea>
+
+                                        </div>
+
+                                        <div class="form-group full-width">
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-primary"
+                                            >
+                                                Save Changes
+                                            </button>
+
+                                        </div>
+
+                                    </form>
+
+                                </details>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty-state">
+
+                                <div class="empty-icon">
+                                    ✓
+                                </div>
+
+                                No active campaigns are available.
+                                Create a new campaign using the form above.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             CAMPAIGN HISTORY SECTION
+        ================================== -->
+
+        <section class="card history-card">
+
+            <div class="section-heading">
+
+                <h2>
+                    Campaign History
+                </h2>
+
+                <span class="badge badge-count">
+                    {{ historical_campaigns | length }} Archived
+                </span>
+
+            </div>
+
+            <p class="card-subtitle">
+                View completed and cancelled campaigns.
+                These campaigns are no longer accepting donations,
+                but their records remain available for
+                historical reporting and auditing.
+            </p>
+
+            <div class="history-notice">
+
+                <strong>Database Accountability:</strong>
+
+                Campaign history is preserved so that related
+                donation records, approved expenses, resource
+                allocations and audit logs remain available.
+
+                Campaigns are archived using their status,
+                not permanently deleted from the database.
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Campaign</th>
+                            <th>Description</th>
+                            <th>Target Amount</th>
+                            <th>Final Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for campaign in historical_campaigns %}
+
+                        <tr>
+
+                            <!-- ID -->
+
+                            <td>
+                                #{{ campaign.campaign_id }}
+                            </td>
+
+
+                            <!-- CAMPAIGN NAME -->
+
+                            <td class="campaign-name">
+                                {{ campaign.campaign_name }}
+                            </td>
+
+
+                            <!-- DESCRIPTION -->
+
+                            <td class="description">
+                                {{ campaign.description }}
+                            </td>
+
+
+                            <!-- TARGET -->
+
+                            <td>
+                                ₹{{ "{:,.2f}".format(
+                                    campaign.target_amount | float
+                                ) }}
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if campaign.status == 'COMPLETED' %}
+
+                                    <span class="badge badge-completed">
+                                        COMPLETED
+                                    </span>
+
+                                {% elif campaign.status == 'CANCELLED' %}
+
+                                    <span class="badge badge-cancelled">
+                                        CANCELLED
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge badge-count">
+                                        {{ campaign.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- READ-ONLY ARCHIVED RECORD -->
+
+                            <td>
+
+                                <span class="history-status">
+                                    Archived
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty-state">
+
+                                No completed or cancelled campaigns
+                                are available in Campaign History.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        TrustLedger © 2026 | Campaign Management
+    </footer>
+
+</body>
+</html>

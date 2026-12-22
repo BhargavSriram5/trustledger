@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donation History | TrustLedger</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6fa;
+            color: #183d2d;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #0b3023;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: 800;
+            color: #f0c66d;
+        }
+
+        .brand small {
+            display: block;
+            color: #c5dbce;
+            font-size: 12px;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        .header-actions a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .tabs {
+            background: white;
+            border-bottom: 1px solid #e1e7ec;
+            padding: 14px 6%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tabs a {
+            text-decoration: none;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #304b40;
+            border-radius: 8px;
+        }
+
+        .tabs a:hover {
+            background: #edf4ef;
+        }
+
+        .tabs a.active {
+            background: #0b3023;
+            color: white;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 42px auto;
+            padding: 0 24px;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #24734a;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 13px 0 10px;
+        }
+
+        .subtitle {
+            color: #708278;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat {
+            background: white;
+            border-radius: 15px;
+            padding: 23px;
+            border: 1px solid #e3e8ed;
+        }
+
+        .stat .label {
+            font-size: 13px;
+            color: #718178;
+            margin-bottom: 14px;
+        }
+
+        .stat .value {
+            font-size: 29px;
+            font-weight: 800;
+            color: #0b3023;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e3e8ed;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .panel-top {
+            padding: 26px;
+            border-bottom: 1px solid #e9eeed;
+        }
+
+        .panel-top h2 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .panel-top p {
+            color: #718178;
+            font-size: 13px;
+        }
+
+        .filters {
+            padding: 20px 26px;
+            background: #fbfcfb;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            align-items: end;
+            gap: 15px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d9e3dd;
+            border-radius: 8px;
+            color: #193d2c;
+            background: white;
+            font-family: inherit;
+        }
+
+        .button {
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 8px;
+            background: #0b5335;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .button:hover {
+            background: #166a47;
+        }
+
+        .reset {
+            display: inline-block;
+            padding: 12px 16px;
+            color: #345647;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1120px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f0f5f1;
+            padding: 15px;
+            color: #415a4d;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #edf0f0;
+            vertical-align: top;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .secondary {
+            font-size: 12px;
+            color: #7a8980;
+            margin-top: 3px;
+        }
+
+        .strong {
+            font-weight: 700;
+            color: #123a29;
+        }
+
+        .pill {
+            display: inline-block;
+            border-radius: 30px;
+            padding: 7px 11px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .pending {
+            background: #fff3d6;
+            color: #976100;
+        }
+
+        .verified {
+            background: #e2f4e9;
+            color: #14673d;
+        }
+
+        .rejected {
+            background: #ffe6e4;
+            color: #a02c25;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px;
+            color: #78867d;
+        }
+
+        /* DOWNLOAD SECTION */
+
+        .history-footer {
+            padding: 24px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: #f8fcf9;
+            border-top: 1px solid #e3e8ed;
+        }
+
+        .history-count {
+            color: #536b5d;
+            font-size: 13px;
+        }
+
+        .download-button {
+            background: #0b5335;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .download-button:hover {
+            background: #166a47;
+        }
+
+        .download-note {
+            padding: 0 26px 22px;
+            background: #f8fcf9;
+            color: #718178;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            color: #89968c;
+            padding: 32px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filters {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .stats,
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .history-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .download-button {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="brand">
+            TrustLedger
+            <small>Administration Portal</small>
+        </div>
+
+        <div class="header-actions">
+            <a href="{{ url_for('home') }}">
+                ← View Website
+            </a>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="tabs">
+
+        <a href="{{ url_for('admin_dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin_campaigns') }}">
+            Campaigns
+        </a>
+
+        <a href="{{ url_for('admin_donations') }}">
+            Donations
+        </a>
+
+        <a href="{{ url_for('admin_donation_history') }}"
+           class="active">
+            Donation History
+        </a>
+
+        <a href="{{ url_for('admin_expenses') }}">
+            Expenses
+        </a>
+
+        <a href="{{ url_for('admin_beneficiaries') }}">
+            Beneficiaries
+        </a>
+
+        <a href="{{ url_for('admin_allocations') }}">
+            Allocations
+        </a>
+
+    </nav>
+
+    <main class="container">
+
+        <div class="eyebrow">
+            Donation Records
+        </div>
+
+        <h1>Donation History</h1>
+
+        <p class="subtitle">
+            View all monetary and material donations,
+            search donors, and filter records by campaign,
+            donation type, or verification status.
+        </p>
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="label">Total Donations</div>
+
+                <div class="value">
+                    {{ total_donations | default(0) }}
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="label">Verified Donations</div>
+
+                <div class="value">
+                    {{ verified_count | default(0) }}
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="label">Pending Donations</div>
+
+                <div class="value">
+                    {{ pending_count | default(0) }}
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="label">Rejected Donations</div>
+
+                <div class="value">
+                    {{ rejected_count | default(0) }}
+                </div>
+            </div>
+
+        </div>
+
+        <!-- HISTORY RECORDS -->
+
+        <section class="panel">
+
+            <div class="panel-top">
+                <h2>All Donation Records</h2>
+                <p>Search and filter the donation history.</p>
+            </div>
+
+            <!-- FILTER FORM -->
+
+            <form
+                class="filters"
+                method="GET"
+                action="{{ url_for('admin_donation_history') }}"
+            >
+
+                <div class="field">
+                    <label for="search">Search</label>
+
+                    <input
+                        type="search"
+                        id="search"
+                        name="search"
+                        placeholder="Donor, email, campaign or donation ID"
+                        value="{{ search | default('', true) }}"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="status">Status</label>
+
+                    <select id="status" name="status">
+
+                        <option value="">All Statuses</option>
+
+                        <option value="PENDING"
+                            {% if status == 'PENDING' %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="VERIFIED"
+                            {% if status == 'VERIFIED' %}selected{% endif %}>
+                            Verified
+                        </option>
+
+                        <option value="REJECTED"
+                            {% if status == 'REJECTED' %}selected{% endif %}>
+                            Rejected
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="donation_type">Donation Type</label>
+
+                    <select id="donation_type" name="donation_type">
+
+                        <option value="">All Types</option>
+
+                        <option value="MONEY"
+                            {% if donation_type == 'MONEY' %}selected{% endif %}>
+                            Monetary
+                        </option>
+
+                        <option value="MATERIAL"
+                            {% if donation_type == 'MATERIAL' %}selected{% endif %}>
+                            Material
+                        </option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <button type="submit" class="button">
+                        Apply Filters
+                    </button>
+
+                    <a
+                        class="reset"
+                        href="{{ url_for('admin_donation_history') }}"
+                    >
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+
+            <!-- DONATION HISTORY TABLE -->
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Donation ID</th>
+                            <th>Donor</th>
+                            <th>Campaign</th>
+                            <th>Type</th>
+                            <th>Donation Details</th>
+                            <th>Payment</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for donation in donations %}
+
+                        <tr>
+
+                            <!-- DONATION ID -->
+
+                            <td class="strong">
+                                #{{ donation.donation_id }}
+                            </td>
+
+                            <!-- DONOR -->
+
+                            <td>
+                                <div class="strong">
+                                    {{ donation.donor_name }}
+                                </div>
+
+                                <div class="secondary">
+                                    {{ donation.email }}
+                                </div>
+                            </td>
+
+                            <!-- CAMPAIGN -->
+
+                            <td>
+                                {{ donation.campaign_name }}
+                            </td>
+
+                            <!-- DONATION TYPE -->
+
+                            <td>
+                                {{ donation.donation_type }}
+                            </td>
+
+                            <!-- DONATION DETAILS -->
+
+                            <td>
+
+                                {% if donation.donation_type == 'MONEY' %}
+
+                                    <div class="strong">
+                                        ₹{{ "{:,.2f}".format(
+                                            donation.amount
+                                            | default(0, true)
+                                            | float
+                                        ) }}
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="strong">
+                                        {{ donation.item_name
+                                           | default('-', true) }}
+                                    </div>
+
+                                    <div class="secondary">
+                                        {{ donation.quantity
+                                           | default(0, true) }}
+
+                                        {{ donation.unit
+                                           | default('', true) }}
+                                    </div>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- PAYMENT METHOD -->
+
+                            <td>
+                                {{ donation.payment_method or 'N/A' }}
+                            </td>
+
+                            <!-- DONATION DATE -->
+
+                            <td>
+                                {{ donation.donation_date }}
+                            </td>
+
+                            <!-- DONATION STATUS -->
+
+                            <td>
+
+                                {% if donation.status == 'VERIFIED' %}
+
+                                    <span class="pill verified">
+                                        VERIFIED
+                                    </span>
+
+                                {% elif donation.status == 'REJECTED' %}
+
+                                    <span class="pill rejected">
+                                        REJECTED
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="pill pending">
+                                        PENDING
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="8" class="empty">
+                                No donation records match your filters.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- DOWNLOAD HISTORY SECTION -->
+
+            <div class="history-footer">
+
+                <p class="history-count">
+                    Showing {{ donations | length }}
+                    donation record(s).
+                </p>
+
+                <a
+                    class="download-button"
+                    href="/admin/donation-history/download?{{ request.query_string.decode('utf-8') | e }}"
+                >
+                    &#8595; Download History (CSV)
+                </a>
+
+            </div>
+
+            <div class="download-note">
+                Download all eight columns of the donation
+                records matching your current search and filters.
+                The file contains donor information and should
+                remain accessible only to authorized administrators.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        TrustLedger © 2026 | Donation History
+    </footer>
+
+</body>
+</html>

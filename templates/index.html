@@ -1,0 +1,1281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TrustLedger | Transparent Giving</title>
+
+    <style>
+        :root {
+            --green-dark: #0b2e23;
+            --green: #166534;
+            --green-light: #2d6a4f;
+            --gold: #f4ce75;
+            --background: #f5f7fb;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--green-dark);
+            color: var(--gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .brand-name {
+            color: var(--green-dark);
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .nav-links .admin-btn {
+            background: var(--green-dark);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 9px;
+        }
+
+        .nav-links .admin-btn:hover {
+            background: var(--green-light);
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(89, 174, 118, 0.24),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    125deg,
+                    #09271d 0%,
+                    #123e2d 55%,
+                    #236345 100%
+                );
+
+            color: white;
+            padding: 95px 7% 115px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #f7db96;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 4.5vw, 60px);
+            line-height: 1.15;
+            letter-spacing: -1.8px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-description {
+            color: #d2e5d9;
+            font-size: 17px;
+            max-width: 600px;
+            line-height: 1.9;
+            margin-bottom: 34px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: transform 0.2s,
+                        background 0.2s,
+                        box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--green-dark);
+        }
+
+        .btn-gold:hover {
+            background: #f8da94;
+            box-shadow: 0 5px 18px #00000024;
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.06);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.14);
+        }
+
+        /* HERO FEATURE CARD */
+
+        .hero-card {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px #00000025;
+        }
+
+        .hero-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .hero-card-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e3eee7;
+        }
+
+        .hero-card-title {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .hero-card-subtitle {
+            color: #d5e6dc;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding: 15px 0;
+        }
+
+        .feature-icon {
+            background: rgba(244,206,117,0.14);
+            color: var(--gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .feature-row strong {
+            font-size: 14px;
+        }
+
+        .feature-row small {
+            color: #c9dbd0;
+            display: block;
+            font-size: 12px;
+        }
+
+        /* TRUST STRIP */
+
+        .trust-strip {
+            max-width: 1150px;
+            margin: -40px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: white;
+            border-radius: 17px;
+            box-shadow: 0 12px 35px #0f172a12;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .trust-item {
+            padding: 28px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .trust-item:not(:last-child) {
+            border-right: 1px solid var(--border);
+        }
+
+        .trust-symbol {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #e8f2ec;
+            color: var(--green);
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .trust-item h3 {
+            color: var(--green-dark);
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .trust-item p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 85px 20px 30px;
+        }
+
+        .section-kicker {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            color: var(--green-dark);
+            font-size: clamp(28px, 3vw, 38px);
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 680px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        /* CAMPAIGNS */
+
+        .campaign-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(285px, 1fr));
+            gap: 25px;
+        }
+
+        .campaign-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 5px 22px #0f172a08;
+            transition: transform 0.2s,
+                        box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campaign-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 38px #0f172a14;
+        }
+
+        .campaign-banner {
+            height: 125px;
+            background:
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(244,206,117,0.27),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    130deg,
+                    #12372a,
+                    #37785a
+                );
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 18px 24px;
+        }
+
+        .campaign-tag {
+            display: inline-block;
+            background: #f4ce75;
+            color: #12372a;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .campaign-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .campaign-content h3 {
+            font-size: 21px;
+            color: var(--green-dark);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .campaign-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            flex: 1;
+        }
+
+        .target-box {
+            background: #f6faf7;
+            border: 1px solid #e3efe6;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .target-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .target-value {
+            color: var(--green-dark);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .campaign-btn {
+            width: 100%;
+            background: var(--green);
+            color: white;
+            text-align: center;
+            padding: 13px 18px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .campaign-btn:hover {
+            background: var(--green-dark);
+        }
+
+        .empty-campaigns {
+            background: white;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-section {
+            background: #eaf2ed;
+            margin-top: 65px;
+        }
+
+        .how-inner {
+            max-width: 1150px;
+            margin: auto;
+            padding: 75px 20px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            background: white;
+            padding: 28px;
+            border: 1px solid #dae7df;
+            border-radius: 15px;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 43px;
+            height: 43px;
+            background: var(--green-dark);
+            color: var(--gold);
+            font-size: 17px;
+            font-weight: 800;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            color: var(--green-dark);
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* TRANSPARENCY */
+
+        .transparency-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .transparency-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px #0f172a0a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .transparency-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8f2ec;
+            color: var(--green);
+            border-radius: 13px;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .transparency-card h3 {
+            color: var(--green-dark);
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .transparency-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            flex: 1;
+        }
+
+        .dashboard-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .dashboard-link:hover {
+            color: var(--green-dark);
+        }
+
+        /* BOTTOM CTA */
+
+        .cta {
+            max-width: 1110px;
+            margin: 65px auto 85px;
+            padding: 50px 35px;
+            border-radius: 20px;
+            background: linear-gradient(
+                115deg,
+                #0b2e23,
+                #276a49
+            );
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #d6e8dc;
+            font-size: 15px;
+            max-width: 620px;
+            margin: 0 auto 25px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--green-dark);
+            color: white;
+            padding: 45px 7% 25px;
+        }
+
+        .footer-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding-bottom: 25px;
+        }
+
+        .footer-content h2 {
+            margin-bottom: 9px;
+        }
+
+        .footer-content p {
+            color: #bfdbca;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 430px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .footer-links a {
+            color: #d6e8dc;
+            font-size: 13px;
+        }
+
+        .footer-bottom {
+            max-width: 1150px;
+            margin: auto;
+            border-top: 1px solid #ffffff24;
+            padding-top: 20px;
+            color: #a7c3b3;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-card {
+                max-width: 570px;
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-item:not(:last-child) {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 65px 5% 85px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-card {
+                padding: 23px;
+            }
+
+            .section {
+                padding: 65px 15px 20px;
+            }
+
+            .transparency-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .how-inner {
+                padding: 60px 15px;
+            }
+
+            .cta {
+                margin: 50px 15px 60px;
+                padding: 38px 20px;
+            }
+
+            .cta h2 {
+                font-size: 26px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}"
+           class="brand">
+
+            <div class="brand-icon">T</div>
+
+            <span class="brand-name">
+                TrustLedger
+            </span>
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="#campaigns">
+                Campaigns
+            </a>
+
+            <a href="{{ url_for('transparency') }}">
+                Financial Transparency
+            </a>
+
+            <a href="{{ url_for('resource_transparency') }}">
+                Resources
+            </a>
+
+            <a href="{{ url_for('admin_donations') }}"
+               class="admin-btn">
+                Admin Portal
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    GIVE WITH CONFIDENCE
+                </div>
+
+                <h1>
+                    Give with Purpose.
+                    <br>
+                    Track with
+                    <span>Transparency.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Make a difference with every contribution.
+                    Support meaningful causes, explore active
+                    campaigns, and stay informed about how
+                    donations are used.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#campaigns"
+                       class="btn btn-gold">
+                        Explore Campaigns →
+                    </a>
+
+                    <a href="{{ url_for('transparency') }}"
+                       class="btn btn-outline">
+                        View Transparency
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE CARD -->
+
+            <div class="hero-card">
+
+                <div class="hero-card-top">
+                    <span class="hero-card-label">
+                        Why TrustLedger?
+                    </span>
+                </div>
+
+                <div class="hero-card-title">
+                    Your Trust.
+                    <br>
+                    Our Priority.
+                </div>
+
+                <p class="hero-card-subtitle">
+                    Bringing donors, campaigns, and
+                    communities together through transparent giving.
+                </p>
+
+                <div class="feature-row">
+
+                    <div class="feature-icon">✓</div>
+
+                    <div>
+                        <strong>Donation Verification</strong>
+                        <small>
+                            Every contribution matters
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="feature-row">
+
+                    <div class="feature-icon">₹</div>
+
+                    <div>
+                        <strong>Financial Accountability</strong>
+                        <small>
+                            Know where your support goes
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="feature-row">
+
+                    <div class="feature-icon">↗</div>
+
+                    <div>
+                        <strong>Resource Transparency</strong>
+                        <small>
+                            See the impact of giving
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PLATFORM HIGHLIGHTS -->
+
+    <div class="trust-strip">
+
+        <div class="trust-grid">
+
+            <div class="trust-item">
+
+                <div class="trust-symbol">✓</div>
+
+                <div>
+                    <h3>Trusted Giving</h3>
+                    <p>
+                        Every contribution has the
+                        potential to make a difference.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="trust-item">
+
+                <div class="trust-symbol">₹</div>
+
+                <div>
+                    <h3>Financial Visibility</h3>
+                    <p>
+                        Understand how recorded funds
+                        are used across campaigns.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="trust-item">
+
+                <div class="trust-symbol">↗</div>
+
+                <div>
+                    <h3>Resource Tracking</h3>
+                    <p>
+                        Follow the journey of
+                        donated materials.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CAMPAIGNS -->
+
+    <section class="section" id="campaigns">
+
+        <p class="section-kicker">
+            Make a Difference
+        </p>
+
+        <h2 class="section-heading">
+            Explore Active Campaigns
+        </h2>
+
+        <p class="section-subtitle">
+            Discover campaigns that need your support.
+            Choose a cause that matters to you.
+        </p>
+
+        <div class="campaign-grid">
+
+            {% for campaign in campaigns %}
+
+            <article class="campaign-card">
+
+                <div class="campaign-banner">
+                    <span class="campaign-tag">
+                        ACTIVE CAMPAIGN
+                    </span>
+                </div>
+
+                <div class="campaign-content">
+
+                    <h3>
+                        {{ campaign.campaign_name }}
+                    </h3>
+
+                    <p class="campaign-description">
+                        {{ campaign.description
+                           or 'Support this campaign through TrustLedger.' }}
+                    </p>
+
+                    <div class="target-box">
+
+                        <p class="target-label">
+                            Fundraising Target
+                        </p>
+
+                        <div class="target-value">
+                            ₹{{ "{:,.2f}".format(campaign.target_amount) }}
+                        </div>
+
+                    </div>
+
+                    <a
+                        href="{{ url_for('donate',
+                                        campaign_id=campaign.campaign_id) }}"
+                        class="campaign-btn">
+                        Donate to this Campaign →
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="empty-campaigns">
+                No active campaigns are available
+                at the moment.
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-section">
+
+        <div class="how-inner">
+
+            <p class="section-kicker">
+                How It Works
+            </p>
+
+            <h2 class="section-heading">
+                Your Contribution, Made Simple
+            </h2>
+
+            <p class="section-subtitle">
+                A simple way to support the causes you care about.
+            </p>
+
+            <div class="steps">
+
+                <div class="step">
+
+                    <div class="step-number">01</div>
+
+                    <h3>Choose a Cause</h3>
+
+                    <p>
+                        Explore active campaigns and
+                        select the cause you want to support.
+                    </p>
+
+                </div>
+
+                <div class="step">
+
+                    <div class="step-number">02</div>
+
+                    <h3>Make a Contribution</h3>
+
+                    <p>
+                        Submit a monetary or material
+                        donation and receive a reference number.
+                    </p>
+
+                </div>
+
+                <div class="step">
+
+                    <div class="step-number">03</div>
+
+                    <h3>Follow the Impact</h3>
+
+                    <p>
+                        Explore donation, expense, and
+                        resource information through
+                        our transparency dashboards.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSPARENCY DASHBOARDS -->
+
+    <section class="section" id="transparency">
+
+        <p class="section-kicker">
+            Stay Informed
+        </p>
+
+        <h2 class="section-heading">
+            Transparency at Every Step
+        </h2>
+
+        <p class="section-subtitle">
+            See how contributions and resources
+            are recorded across different campaigns.
+        </p>
+
+        <div class="transparency-grid">
+
+            <article class="transparency-card">
+
+                <div class="transparency-icon">₹</div>
+
+                <h3>Financial Transparency</h3>
+
+                <p>
+                    Explore verified monetary donations,
+                    approved expenses, and remaining
+                    funds for each campaign.
+                </p>
+
+                <a href="{{ url_for('transparency') }}"
+                   class="dashboard-link">
+                    Explore Financial Dashboard →
+                </a>
+
+            </article>
+
+
+            <article class="transparency-card">
+
+                <div class="transparency-icon">↗</div>
+
+                <h3>Resource Transparency</h3>
+
+                <p>
+                    View material donations, recorded
+                    distributions, and remaining
+                    resource quantities.
+                </p>
+
+                <a href="{{ url_for('resource_transparency') }}"
+                   class="dashboard-link">
+                    Explore Resource Dashboard →
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+        <h2>
+            Together, We Can Make a Difference.
+        </h2>
+
+        <p>
+            Every contribution counts.
+            Find a cause you believe in and
+            take the first step toward making an impact.
+        </p>
+
+        <a href="#campaigns"
+           class="btn btn-gold">
+            Explore Campaigns →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h2>TrustLedger</h2>
+
+                <p>
+                    TrustLedger connects generosity
+                    with accountability. Support causes
+                    that matter and explore transparent
+                    donation and resource records.
+                </p>
+            </div>
+
+            <div class="footer-links">
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+                <a href="#campaigns">
+                    Campaigns
+                </a>
+
+                <a href="{{ url_for('transparency') }}">
+                    Financial Reports
+                </a>
+
+                <a href="{{ url_for('resource_transparency') }}">
+                    Resources
+                </a>
+
+                <a href="{{ url_for('admin_donations') }}">
+                    Admin
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            TrustLedger · Transparent Giving
+            <br>
+            Online payments are not processed on this website.
+            Donation and distribution details are recorded
+            for demonstration purposes.
+        </div>
+
+    </footer>
+
+</body>
+</html>

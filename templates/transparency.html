@@ -1,0 +1,1251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Financial Transparency | TrustLedger</title>
+
+    <style>
+        :root {
+            --dark: #0b2e23;
+            --green: #166534;
+            --gold: #f4ce75;
+            --background: #f5f7fb;
+            --white: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--dark);
+            color: var(--gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            color: var(--dark);
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            padding: 11px 17px;
+            border-radius: 9px;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #edf5ef;
+            color: var(--green);
+        }
+
+        .nav-link.active {
+            background: var(--dark);
+            color: white;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(89, 174, 118, 0.25),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    125deg,
+                    #09271d,
+                    #123e2d 60%,
+                    #236345
+                );
+
+            color: white;
+            padding: 75px 7% 105px;
+        }
+
+        .hero-inner {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            letter-spacing: -1.3px;
+            line-height: 1.2;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            color: #d4e7da;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        /* HIGHLIGHTS */
+
+        .highlights {
+            max-width: 1150px;
+            margin: -40px auto 0;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .highlight-grid {
+            background: white;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: 0 12px 35px #0f172a12;
+            overflow: hidden;
+        }
+
+        .highlight {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 27px;
+        }
+
+        .highlight:not(:last-child) {
+            border-right: 1px solid var(--border);
+        }
+
+        .highlight-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            background: #e8f4ec;
+            color: var(--green);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 22px;
+        }
+
+        .highlight h3 {
+            color: var(--dark);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .highlight p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 75px 20px 85px;
+        }
+
+        .section-eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(27px, 3vw, 36px);
+            color: var(--dark);
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 34px;
+        }
+
+        /* CAMPAIGN CARDS */
+
+        .campaign {
+            background: white;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 28px #0f172a09;
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .campaign-header {
+            background: linear-gradient(
+                115deg,
+                #0b2e23,
+                #276a49
+            );
+
+            padding: 26px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .campaign-header h2 {
+            color: white;
+            font-size: 23px;
+            letter-spacing: -0.4px;
+        }
+
+        .campaign-tag {
+            background: var(--gold);
+            color: var(--dark);
+            border-radius: 25px;
+            padding: 7px 13px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .campaign-body {
+            padding: 30px;
+        }
+
+        /* FINANCIAL CARDS */
+
+        .financial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .financial-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 23px;
+            min-width: 0;
+        }
+
+        .financial-card.donations {
+            background: #f2faf5;
+            border-color: #d7eede;
+        }
+
+        .financial-card.expenses {
+            background: #fff9f1;
+            border-color: #f4e7d0;
+        }
+
+        .financial-card.balance {
+            background: #f1f5fd;
+            border-color: #dfe8fa;
+        }
+
+        .financial-icon {
+            width: 49px;
+            height: 49px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: white;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .donations .financial-icon {
+            color: #166534;
+        }
+
+        .expenses .financial-icon {
+            color: #a16207;
+        }
+
+        .balance .financial-icon {
+            color: #2856a5;
+        }
+
+        .financial-label {
+            color: #475569;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .amount {
+            font-size: clamp(22px, 2.2vw, 29px);
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            overflow-wrap: anywhere;
+        }
+
+        .donations .amount {
+            color: #166534;
+        }
+
+        .expenses .amount {
+            color: #a16207;
+        }
+
+        .balance .amount {
+            color: #1e40af;
+        }
+
+        .financial-description {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        /* BALANCE EXPLANATION */
+
+        .balance-info {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-top: 22px;
+            padding: 15px 18px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .balance-info strong {
+            color: var(--dark);
+        }
+
+        /* NEW: APPROVED EXPENSE BREAKDOWN */
+
+        .expense-breakdown {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+            margin-top: 25px;
+            background: white;
+        }
+
+        .expense-breakdown summary {
+            background: #f2f8f4;
+            padding: 19px 22px;
+            color: var(--dark);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .expense-breakdown summary:hover {
+            background: #e7f2ea;
+        }
+
+        .expense-count {
+            background: white;
+            color: var(--green);
+            padding: 6px 12px;
+            border: 1px solid #d4e8da;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .expense-table-wrap {
+            overflow-x: auto;
+        }
+
+        .expense-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+        }
+
+        .expense-table th {
+            text-align: left;
+            padding: 15px 18px;
+            color: #475569;
+            background: #f8fafc;
+            font-size: 12px;
+            font-weight: 800;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .expense-table td {
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        .expense-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .expense-table tbody tr:hover {
+            background: #fbfdfb;
+        }
+
+        .expense-title {
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .expense-description {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .expense-amount {
+            color: #a16207;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .expense-date {
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .expense-empty {
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .expense-note {
+            border-top: 1px solid var(--border);
+            background: #fbfcfd;
+            padding: 13px 17px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            text-align: center;
+            padding: 60px 25px;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #e8f4ec;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .empty-state h3 {
+            color: var(--dark);
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* BOTTOM LINKS */
+
+        .bottom-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark);
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #eaf2ed;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 7% 25px;
+        }
+
+        .footer-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .footer-content h2 {
+            font-size: 22px;
+            margin-bottom: 9px;
+        }
+
+        .footer-content p {
+            color: #bfdbca;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 450px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #d6e8dc;
+            font-size: 13px;
+        }
+
+        .footer-bottom {
+            max-width: 1150px;
+            margin: 25px auto 0;
+            border-top: 1px solid #ffffff24;
+            padding-top: 22px;
+            text-align: center;
+            color: #a7c3b3;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .highlight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight:not(:last-child) {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .financial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 17px 5%;
+            }
+
+            .nav-links {
+                gap: 8px;
+            }
+
+            .nav-link {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 65px 5% 95px;
+            }
+
+            .main-container {
+                padding: 60px 15px;
+            }
+
+            .campaign-header {
+                padding: 22px;
+            }
+
+            .campaign-header h2 {
+                font-size: 20px;
+            }
+
+            .campaign-body {
+                padding: 20px;
+            }
+
+            .financial-card {
+                padding: 21px;
+            }
+
+            .expense-breakdown summary {
+                padding: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==================================
+         NAVIGATION
+    ================================== -->
+
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="brand">
+
+            <div class="brand-icon">T</div>
+
+            <span class="brand-name">
+                TrustLedger
+            </span>
+
+        </a>
+
+        <div class="nav-links">
+
+            <a
+                href="{{ url_for('home') }}"
+                class="nav-link"
+            >
+                Home
+            </a>
+
+            <a
+                href="{{ url_for('home') }}#campaigns"
+                class="nav-link"
+            >
+                Campaigns
+            </a>
+
+            <a
+                href="{{ url_for('transparency') }}"
+                class="nav-link active"
+            >
+                Financial Transparency
+            </a>
+
+            <a
+                href="{{ url_for('resource_transparency') }}"
+                class="nav-link"
+            >
+                Resources
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==================================
+         HERO SECTION
+    ================================== -->
+
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <span class="eyebrow">
+                Transparent Giving
+            </span>
+
+            <h1>
+                Financial <span>Transparency</span>
+            </h1>
+
+            <p>
+                See how much has been contributed,
+                how much has been spent, where the
+                money was used, and what remains
+                available for each campaign.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         HIGHLIGHTS
+    ================================== -->
+
+    <div class="highlights">
+
+        <div class="highlight-grid">
+
+            <div class="highlight">
+
+                <div class="highlight-icon">
+                    ₹
+                </div>
+
+                <div>
+
+                    <h3>Verified Donations</h3>
+
+                    <p>
+                        Contributions confirmed
+                        by the administration.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="highlight">
+
+                <div class="highlight-icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <h3>Approved Expenses</h3>
+
+                    <p>
+                        Campaign expenses reviewed
+                        and approved, with spending details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="highlight">
+
+                <div class="highlight-icon">
+                    ◈
+                </div>
+
+                <div>
+
+                    <h3>Remaining Funds</h3>
+
+                    <p>
+                        Available funds calculated
+                        from recorded transactions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="main-container">
+
+        <p class="section-eyebrow">
+            Campaign Finances
+        </p>
+
+        <h2 class="section-title">
+            Campaign Financial Overview
+        </h2>
+
+        <p class="section-subtitle">
+            Explore verified donations, approved expenses,
+            and detailed spending records for each campaign.
+        </p>
+
+
+        <!-- ==================================
+             CAMPAIGNS
+        ================================== -->
+
+        {% for campaign in campaigns %}
+
+        <section class="campaign">
+
+            <!-- CAMPAIGN NAME -->
+
+            <div class="campaign-header">
+
+                <h2>
+                    {{ campaign.campaign_name }}
+                </h2>
+
+                <span class="campaign-tag">
+                    ACTIVE CAMPAIGN
+                </span>
+
+            </div>
+
+
+            <div class="campaign-body">
+
+                <!-- ==============================
+                     THREE FINANCIAL CARDS
+                ============================== -->
+
+                <div class="financial-grid">
+
+
+                    <!-- VERIFIED MONEY -->
+
+                    <div class="financial-card donations">
+
+                        <div class="financial-icon">
+                            ₹
+                        </div>
+
+                        <p class="financial-label">
+                            Verified Monetary Donations
+                        </p>
+
+                        <div class="amount">
+                            ₹{{ "{:,.2f}".format(
+                                campaign.total_donations | float
+                            ) }}
+                        </div>
+
+                        <p class="financial-description">
+                            Total verified contributions
+                        </p>
+
+                    </div>
+
+
+                    <!-- APPROVED EXPENSES -->
+
+                    <div class="financial-card expenses">
+
+                        <div class="financial-icon">
+                            ↗
+                        </div>
+
+                        <p class="financial-label">
+                            Approved Expenses
+                        </p>
+
+                        <div class="amount">
+                            ₹{{ "{:,.2f}".format(
+                                campaign.total_expenses | float
+                            ) }}
+                        </div>
+
+                        <p class="financial-description">
+                            Total approved expenditure
+                        </p>
+
+                    </div>
+
+
+                    <!-- REMAINING BALANCE -->
+
+                    <div class="financial-card balance">
+
+                        <div class="financial-icon">
+                            ◈
+                        </div>
+
+                        <p class="financial-label">
+                            Remaining Funds
+                        </p>
+
+                        <div class="amount">
+                            ₹{{ "{:,.2f}".format(
+                                campaign.total_donations
+                                - campaign.total_expenses
+                            ) }}
+                        </div>
+
+                        <p class="financial-description">
+                            Balance available for the campaign
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BALANCE EXPLANATION -->
+
+                <div class="balance-info">
+
+                    <strong>Fund Balance:</strong>
+
+                    Remaining funds are calculated
+                    by subtracting approved expenses
+                    from verified monetary donations.
+
+                </div>
+
+
+                <!-- ==================================
+                     NEW PUBLIC SPENDING BREAKDOWN
+                ================================== -->
+
+                {% set approved_expenses = expenses_by_campaign.get(
+                    campaign.campaign_id, []
+                ) if expenses_by_campaign is defined else [] %}
+
+                <details class="expense-breakdown">
+
+                    <summary>
+
+                        <span>
+                            Where Was the Money Spent?
+                        </span>
+
+                        <span class="expense-count">
+                            {{ approved_expenses | length }}
+                            Approved Expenses
+                        </span>
+
+                    </summary>
+
+
+                    {% if approved_expenses %}
+
+                    <div class="expense-table-wrap">
+
+                        <table class="expense-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Expense &amp; Purpose</th>
+                                    <th>Approved Amount</th>
+                                    <th>Expense Date</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for expense in approved_expenses %}
+
+                                <tr>
+
+                                    <!-- PURPOSE -->
+
+                                    <td>
+
+                                        <div class="expense-title">
+                                            {{ expense.expense_title }}
+                                        </div>
+
+                                        {% if expense.description %}
+
+                                        <div class="expense-description">
+                                            {{ expense.description }}
+                                        </div>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- SPENT MONEY -->
+
+                                    <td class="expense-amount">
+
+                                        ₹{{ "{:,.2f}".format(
+                                            expense.amount | float
+                                        ) }}
+
+                                    </td>
+
+
+                                    <!-- DATE -->
+
+                                    <td class="expense-date">
+
+                                        {{ expense.expense_date }}
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    {% else %}
+
+                    <p class="expense-empty">
+
+                        No approved expense details
+                        are available for this campaign.
+
+                    </p>
+
+                    {% endif %}
+
+
+                    <p class="expense-note">
+
+                        This report shows the recorded approved
+                        expenses of the campaign. Individual
+                        donor contributions are not separately
+                        assigned to these expenses.
+
+                    </p>
+
+                </details>
+
+
+            </div>
+
+        </section>
+
+
+        {% else %}
+
+        <!-- NO CAMPAIGNS -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                ◈
+            </div>
+
+            <h3>
+                No Active Campaigns
+            </h3>
+
+            <p>
+                Financial information will appear
+                here when campaigns are available.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+
+        <!-- ==================================
+             QUICK LINKS
+        ================================== -->
+
+        <div class="bottom-links">
+
+            <a
+                href="{{ url_for('home') }}#campaigns"
+                class="btn btn-primary"
+            >
+                Explore Campaigns →
+            </a>
+
+            <a
+                href="{{ url_for('resource_transparency') }}"
+                class="btn btn-secondary"
+            >
+                View Resource Transparency →
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==================================
+         FOOTER
+    ================================== -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <h2>TrustLedger</h2>
+
+                <p>
+                    Supporting meaningful causes
+                    through transparent donations,
+                    financial records and responsible
+                    resource management.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+                <a href="{{ url_for('home') }}#campaigns">
+                    Campaigns
+                </a>
+
+                <a href="{{ url_for('transparency') }}">
+                    Financial Reports
+                </a>
+
+                <a href="{{ url_for('resource_transparency') }}">
+                    Resources
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            TrustLedger · Transparent Giving
+
+            <p>
+                Only verified monetary donations
+                and approved expenses are included.
+                Online payments are not processed
+                through this website.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+@app.route("/submit-donation", methods=["POST"])
+def submit_donation():
+    donor_name = request.form.get("donor_name", "").strip()
+    email = request.form.get("email", "").strip().lower()
+    donation_type = request.form.get("donation_type", "")
+    payment_method = request.form.get("payment_method", "")
+
+    try:
+        amount = float(request.form.get("amount", "0"))
+    except ValueError:
+        return "Please enter a valid donation amount.", 400
+
+    if not donor_name or not email:
+        return "Name and email are required.", 400
+
+    if amount <= 0:
+        return "Donation amount must be greater than zero.", 400
+
+    if donation_type not in ("MONEY", "MATERIAL"):
+        return "Invalid donation type.", 400
+
+    if payment_method not in ("ONLINE", "OFFLINE"):
+        return "Invalid donation method.", 400
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        connection.start_transaction()
+        cursor = connection.cursor()
+
+        # Check that the campaign exists and is active.
+        cursor.execute(
+            """
+            SELECT campaign_id, campaign_name
+FROM Campaigns
+WHERE campaign_id = %s AND status = 'ACTIVE'
+            """,
+            (request.form.get("campaign_id", ""),)
+        )
+
+        campaign = cursor.fetchone()
+
+        if campaign is None:
+            connection.rollback()
+            return "Campaign not found or inactive.", 404
+
+        # Find an existing donor by email, or create a new donor.
+        cursor.execute(
+            "SELECT user_id FROM Users WHERE email = %s",
+            (email,)
+        )
+        user = cursor.fetchone()
+
+        if user:
+            user_id = user[0]
+        else:
+            cursor.execute(
+                """
+                INSERT INTO Users
+                    (full_name, email, password_hash, role)
+                VALUES (%s, %s, %s, 'DONOR')
+                """,
+                (
+                    donor_name,
+                    email,
+                    "FORM_DEMO_NO_LOGIN"
+                )
+            )
+            user_id = cursor.lastrowid
+
+        # Every new donation starts as PENDING.
+        cursor.execute(
+            """
+            INSERT INTO Donations
+                (user_id, campaign_id, amount, donation_type,
+                 payment_method, status)
+            VALUES (%s, %s, %s, %s, %s, 'PENDING')
+            """,
+            (
+                user_id,
+                campaign[0],
+                amount,
+                donation_type,
+                payment_method
+            )
+        )
+
+        donation_id = cursor.lastrowid
+        campaign_name = campaign[1]
+        connection.commit()
+
+        return render_template(
+    "success.html",
+    donation_id=donation_id,
+    campaign_name=campaign_name,
+    amount=amount
+)
+
+    except Exception:
+        if connection is not None:
+            connection.rollback()
+        app.logger.exception("Donation submission failed")
+        return "Could not save the donation. Please check the server logs.", 500
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+        if connection is not None and connection.is_connected():
+            connection.close()

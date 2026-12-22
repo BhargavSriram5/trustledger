@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Make a Donation | TrustLedger</title>
+
+    <style>
+        :root {
+            --dark: #0b2e23;
+            --green: #166534;
+            --gold: #f4ce75;
+            --background: #f5f7fb;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--dark);
+            color: var(--gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            color: var(--dark);
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            color: #475569;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 15px;
+            border-radius: 9px;
+        }
+
+        .nav-links a:hover {
+            background: #edf5ef;
+            color: var(--green);
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(89,174,118,0.25),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    125deg,
+                    #09271d,
+                    #123e2d 60%,
+                    #236345
+                );
+            color: white;
+            padding: 65px 7% 110px;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 1.8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 4vw, 46px);
+            letter-spacing: -1px;
+            margin-bottom: 13px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            color: #d4e7da;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* CONTENT */
+
+        .main-container {
+            max-width: 1100px;
+            margin: -55px auto 80px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .donation-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(270px, 0.8fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-card,
+        .info-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0f172a12;
+            overflow: hidden;
+        }
+
+        .card-heading {
+            padding: 25px 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-heading h2 {
+            color: var(--dark);
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .card-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .form-body {
+            padding: 28px;
+        }
+
+        /* INPUT FIELDS */
+
+        .field {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #b42318;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5dee8;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: white;
+            outline: none;
+            transition: border-color 0.2s,
+                        box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px #1665341c;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 18px;
+        }
+
+        /* DONATION TYPE */
+
+        .type-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            font-weight: 800;
+            color: var(--green);
+            margin-bottom: 18px;
+        }
+
+        .donation-section {
+            background: #f8fbf9;
+            border: 1px solid #deeee3;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            color: var(--dark);
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .donation-section .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* BUTTON */
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.2s,
+                        transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark);
+            transform: translateY(-1px);
+        }
+
+        .form-note {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        /* CAMPAIGN INFORMATION */
+
+        .info-header {
+            background: linear-gradient(
+                120deg,
+                #0b2e23,
+                #276a49
+            );
+            padding: 28px;
+            color: white;
+        }
+
+        .info-eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .info-header h3 {
+            font-size: 24px;
+            line-height: 1.3;
+        }
+
+        .info-body {
+            padding: 26px;
+        }
+
+        .info-item {
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .info-item h4 {
+            color: var(--dark);
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .info-item p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .info-number {
+            width: 35px;
+            height: 35px;
+            background: #e8f4ec;
+            color: var(--green);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        /* BACK LINK */
+
+        .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--dark);
+            color: #c8ddcf;
+            padding: 28px 7%;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .donation-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 5%;
+            }
+
+            .hero {
+                padding: 55px 5% 95px;
+            }
+
+            .main-container {
+                padding: 0 15px;
+            }
+
+            .form-body {
+                padding: 20px;
+            }
+
+            .card-heading {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .donation-section {
+                padding: 17px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}"
+           class="brand">
+
+            <div class="brand-icon">T</div>
+
+            <span class="brand-name">
+                TrustLedger
+            </span>
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('home') }}#campaigns">
+                Campaigns
+            </a>
+
+            <a href="{{ url_for('transparency') }}">
+                Financial Transparency
+            </a>
+
+            <a href="{{ url_for('resource_transparency') }}">
+                Resources
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <p class="eyebrow">
+                Make a Difference
+            </p>
+
+            <h1>
+                Support a Cause.
+                <span>Make an Impact.</span>
+            </h1>
+
+            <p>
+                Your contribution matters.
+                Choose how you'd like to support
+                this campaign.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DONATION FORM -->
+
+    <main class="main-container">
+
+        <div class="donation-layout">
+
+            <section class="form-card">
+
+                <div class="card-heading">
+
+                    <h2>Make a Donation</h2>
+
+                    <p>
+                        Enter your details to submit
+                        a contribution.
+                    </p>
+
+                </div>
+
+
+                <div class="form-body">
+
+                    <form
+                        action="{{ url_for('submit_donation') }}"
+                        method="POST">
+
+                        <input
+                            type="hidden"
+                            name="campaign_id"
+                            value="{{ campaign.campaign_id }}">
+
+                        <!-- DONOR INFORMATION -->
+
+                        <p class="type-label">
+                            Your Information
+                        </p>
+
+                        <div class="form-grid">
+
+                            <div class="field">
+
+                                <label for="donor_name">
+                                    Full Name
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="donor_name"
+                                    name="donor_name"
+                                    maxlength="100"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="email">
+                                    Email Address
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    maxlength="100"
+                                    placeholder="Enter email address"
+                                    autocomplete="email"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DONATION TYPE -->
+
+                        <div class="field">
+
+                            <label for="donation_type">
+                                Donation Type
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                id="donation_type"
+                                name="donation_type"
+                                onchange="toggleDonationFields()"
+                                required>
+
+                                <option value="MONEY">
+                                    Money
+                                </option>
+
+                                <option value="MATERIAL">
+                                    Material
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- MONEY DONATION FIELDS -->
+
+                        <div
+                            id="money_fields"
+                            class="donation-section">
+
+                            <h3 class="section-title">
+                                Monetary Donation
+                            </h3>
+
+                            <div class="field">
+
+                                <label for="amount">
+                                    Donation Amount (₹)
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="amount"
+                                    name="amount"
+                                    min="0.01"
+                                    max="9999999999.99"
+                                    step="0.01"
+                                    placeholder="Enter donation amount"
+                                    required>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="payment_method">
+                                    Donation Method
+                                    <span class="required">*</span>
+                                </label>
+
+                                <select
+                                    id="payment_method"
+                                    name="payment_method"
+                                    required>
+
+                                    <option value="ONLINE">
+                                        Online (Demo)
+                                    </option>
+
+                                    <option value="OFFLINE">
+                                        Offline
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MATERIAL DONATION FIELDS -->
+
+                        <div
+                            id="material_fields"
+                            class="donation-section hidden">
+
+                            <h3 class="section-title">
+                                Material Donation
+                            </h3>
+
+                            <div class="field">
+
+                                <label for="item_name">
+                                    Item Name
+                                    <span class="required">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="item_name"
+                                    name="item_name"
+                                    maxlength="100"
+                                    placeholder="Example: Blankets">
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+                                <div class="field">
+
+                                    <label for="quantity">
+                                        Quantity
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="quantity"
+                                        name="quantity"
+                                        min="1"
+                                        max="2147483647"
+                                        step="1"
+                                        placeholder="Enter quantity">
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label for="unit">
+                                        Measurement Unit
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <select
+                                        id="unit"
+                                        name="unit">
+
+                                        <option value="">
+                                            Select Unit
+                                        </option>
+
+                                        <option value="Pieces">
+                                            Pieces
+                                        </option>
+
+                                        <option value="Kg">
+                                            Kilograms (Kg)
+                                        </option>
+
+                                        <option value="Litres">
+                                            Litres
+                                        </option>
+
+                                        <option value="Packets">
+                                            Packets
+                                        </option>
+
+                                        <option value="Boxes">
+                                            Boxes
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="notes">
+                                    Additional Notes (Optional)
+                                </label>
+
+                                <textarea
+                                    id="notes"
+                                    name="notes"
+                                    rows="3"
+                                    placeholder="Describe the donated materials"></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUBMIT -->
+
+                        <button
+                            type="submit"
+                            class="submit-btn">
+                            Submit Donation →
+                        </button>
+
+                        <p class="form-note">
+                            Your donation record will be
+                            submitted for verification.
+                            Online payments are not
+                            processed through this form.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- CAMPAIGN INFORMATION -->
+
+            <aside class="info-card">
+
+                <div class="info-header">
+
+                    <p class="info-eyebrow">
+                        Selected Campaign
+                    </p>
+
+                    <h3>
+                        {{ campaign.campaign_name }}
+                    </h3>
+
+                </div>
+
+
+                <div class="info-body">
+
+                    <div class="info-item">
+
+                        <div class="info-number">
+                            01
+                        </div>
+
+                        <h4>Choose Your Contribution</h4>
+
+                        <p>
+                            Support this campaign through
+                            a monetary or material donation.
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-number">
+                            02
+                        </div>
+
+                        <h4>Submit Your Details</h4>
+
+                        <p>
+                            Provide your information and
+                            donation details.
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-number">
+                            03
+                        </div>
+
+                        <h4>Donation Verification</h4>
+
+                        <p>
+                            Your contribution will be
+                            recorded as pending until
+                            reviewed by an administrator.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- BACK LINK -->
+
+        <a href="{{ url_for('home') }}#campaigns"
+           class="back-link">
+            ← Back to Campaigns
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        TrustLedger · Transparent Giving
+        <br>
+        Donation records are for demonstration.
+        No real online payments are processed.
+    </footer>
+
+
+    <!-- DONATION TYPE SCRIPT -->
+
+    <script>
+
+        function toggleDonationFields() {
+
+            const donationType =
+                document.getElementById("donation_type").value;
+
+            const moneyFields =
+                document.getElementById("money_fields");
+
+            const materialFields =
+                document.getElementById("material_fields");
+
+            const amount =
+                document.getElementById("amount");
+
+            const paymentMethod =
+                document.getElementById("payment_method");
+
+            const itemName =
+                document.getElementById("item_name");
+
+            const quantity =
+                document.getElementById("quantity");
+
+            const unit =
+                document.getElementById("unit");
+
+            if (donationType === "MONEY") {
+
+                moneyFields.classList.remove("hidden");
+                materialFields.classList.add("hidden");
+
+                amount.required = true;
+                paymentMethod.required = true;
+
+                itemName.required = false;
+                quantity.required = false;
+                unit.required = false;
+
+                amount.disabled = false;
+                paymentMethod.disabled = false;
+
+                itemName.disabled = true;
+                quantity.disabled = true;
+                unit.disabled = true;
+
+            } else {
+
+                moneyFields.classList.add("hidden");
+                materialFields.classList.remove("hidden");
+
+                amount.required = false;
+                paymentMethod.required = false;
+
+                itemName.required = true;
+                quantity.required = true;
+                unit.required = true;
+
+                amount.disabled = true;
+                paymentMethod.disabled = true;
+
+                itemName.disabled = false;
+                quantity.disabled = false;
+                unit.disabled = false;
+            }
+        }
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            toggleDonationFields
+        );
+
+        window.addEventListener(
+            "pageshow",
+            toggleDonationFields
+        );
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Beneficiary Review | TrustLedger</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        nav {
+            background: #12372a;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            min-height: calc(100vh - 85px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 16px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+        }
+
+        .header {
+            background: linear-gradient(
+                120deg, #12372a, #2d6a4f
+            );
+            padding: 40px 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .header.rejected {
+            background: linear-gradient(
+                120deg, #7f1d1d, #b42318
+            );
+        }
+
+        .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            line-height: 1.6;
+        }
+
+        .body {
+            padding: 32px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .detail {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .label {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .value {
+            color: #12372a;
+            font-size: 19px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .approved-text {
+            color: #166534;
+        }
+
+        .rejected-text {
+            color: #b42318;
+        }
+
+        .message {
+            background: #e8f2ec;
+            border-left: 5px solid #2d6a4f;
+            padding: 18px;
+            border-radius: 9px;
+            line-height: 1.7;
+            margin-top: 22px;
+        }
+
+        .message.rejected {
+            background: #fff1f2;
+            border-left-color: #b42318;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .primary {
+            background: #166534;
+            color: white;
+        }
+
+        .secondary {
+            background: #f4ce75;
+            color: #12372a;
+        }
+
+        @media (max-width: 500px) {
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .body {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>TrustLedger Admin</h2>
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+
+    <main class="container">
+
+        <div class="card">
+
+            <div class="header
+                {% if status == 'REJECTED' %}rejected{% endif %}">
+
+                <div class="icon">
+                    {% if status == 'APPROVED' %}
+                        ✓
+                    {% else %}
+                        ✕
+                    {% endif %}
+                </div>
+
+                <h1>
+                    {% if status == 'APPROVED' %}
+                        Beneficiary Approved Successfully!
+                    {% else %}
+                        Beneficiary Rejected Successfully!
+                    {% endif %}
+                </h1>
+
+                <p>
+                    The beneficiary review has been
+                    completed and the database record
+                    has been updated successfully.
+                </p>
+
+            </div>
+
+            <div class="body">
+
+                <div class="details">
+
+                    <div class="detail">
+                        <div class="label">BENEFICIARY ID</div>
+
+                        <div class="value">
+                            {{ beneficiary_id }}
+                        </div>
+                    </div>
+
+                    <div class="detail">
+                        <div class="label">UPDATED STATUS</div>
+
+                        <div class="value
+                            {% if status == 'APPROVED' %}
+                                approved-text
+                            {% else %}
+                                rejected-text
+                            {% endif %}">
+                            {{ status }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="message
+                    {% if status == 'REJECTED' %}rejected{% endif %}">
+
+                    {% if status == 'APPROVED' %}
+
+                        <strong>Beneficiary approved:</strong>
+                        This beneficiary is now eligible
+                        to be selected for planned
+                        resource allocations.
+
+                    {% else %}
+
+                        <strong>Beneficiary rejected:</strong>
+                        This beneficiary will not appear
+                        in the approved beneficiary list
+                        for new resource allocations.
+
+                    {% endif %}
+
+                </div>
+
+                <div class="buttons">
+
+                    <a href="{{ url_for('admin_beneficiaries') }}"
+                       class="btn primary">
+                        Back to Beneficiaries
+                    </a>
+
+                    <a href="{{ url_for('admin_allocations') }}"
+                       class="btn secondary">
+                        Manage Allocations
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
