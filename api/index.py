@@ -25,3 +25,14 @@ class StripPrefixMiddleware:
 
 
 app.wsgi_app = StripPrefixMiddleware(app.wsgi_app)
+
+
+@app.errorhandler(404)
+def _vercel_debug_404(error):
+    from flask import request
+    return (
+        "debug404 path={!r} script_root={!r} url={!r}".format(
+            request.path, request.script_root, request.url
+        ),
+        404,
+    )
